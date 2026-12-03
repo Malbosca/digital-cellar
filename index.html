@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- v5-taccuino -->
+<!DOCTYPE html><!-- v6-ordine -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -913,6 +913,32 @@
     .controls .filter-select { flex: 0 0 132px; width: 132px; text-overflow: ellipsis; }
   }
 
+
+  /* --- organizzazione: ordine dell'elenco, catalogo compatto, "qui" --- */
+  .ordine { display: flex; align-items: center; gap: 8px; padding: 12px 48px 0; font-size: 13px; color: var(--fog); }
+  .ordine label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 450; color: var(--fog); }
+  .ordine-select { height: 36px; padding: 0 30px 0 12px; border-radius: 18px; border: 1px solid #D9CFC0;
+    font-size: 14px; font-weight: 600; color: var(--ink); background-color: var(--white); appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235E534C'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; }
+  .ordine-conta { margin-left: auto; }
+  .mese { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .mese-n { font-family: 'Inter', system-ui, sans-serif; font-style: normal; font-size: 12px; color: var(--fog); }
+  .cat-grid.elenco { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 40px; padding-top: 0; }
+  .riga-cat { padding: 14px 0; }
+  .riga-uva { font-style: italic; font-size: 13px; color: var(--fog); }
+  .btn-tondo.piccolo { width: 40px; height: 40px; flex: 0 0 auto; }
+  .cat-controls .search-wrap { flex: 1 1 100%; }
+  .cat-controls .filter-select { flex: 1; min-width: 0; }
+  .cat-total { flex: 1 1 100%; margin-left: 0; text-align: right; }
+  .qui-head { flex-wrap: nowrap; align-items: center; }
+  .qui-place { min-width: 0; }
+  .qui-comune { overflow-wrap: anywhere; }
+  #qui-refresh { flex: 0 0 auto; padding: 0 14px; font-size: 14px; }
+  @media (max-width: 768px) {
+    .ordine { padding: 12px 20px 0; }
+    .cat-grid.elenco, #cat-grid.cat-grid.elenco { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -962,6 +988,17 @@
     <button class="chip" data-filtro="preferiti" onclick="filtraCantina('preferiti')">Preferiti</button>
     <button class="chip" data-filtro="ristorante" onclick="filtraCantina('ristorante')">Fuori casa</button>
     <button class="chip" data-filtro="cantina" onclick="filtraCantina('cantina')">In casa</button>
+  </div>
+  <div class="ordine" id="ordine">
+    <label for="ordina">Ordina per</label>
+    <select id="ordina" class="ordine-select" onchange="cambiaOrdine(this.value)">
+      <option value="data">Data</option>
+      <option value="tipo">Tipologia</option>
+      <option value="regione">Regione</option>
+      <option value="voto">Voto</option>
+      <option value="nome">Nome</option>
+    </select>
+    <span class="ordine-conta" id="ordine-conta"></span>
   </div>
 
   
@@ -1026,11 +1063,11 @@
   <div class="cat-controls">
     <div class="search-wrap" style="min-width:180px">
       <span class="search-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg></span>
-      <input class="search-input" type="text" id="cat-search" placeholder="Cerca denominazione..." oninput="debounceSearchCat()">
+      <input class="search-input" type="text" id="cat-search" placeholder="Cerca una denominazione" aria-label="Cerca nel catalogo" oninput="debounceSearchCat()">
     </div>
     <select class="filter-select" id="cat-filter-denom" onchange="loadCatalogo()">
       <option value="">DOCG + DOC</option>
-      <option value="DOCG">DOCG</option>
+      <option value="DOCG">Solo DOCG</option>
       <option value="DOC">DOC</option>
     </select>
     <select class="filter-select" id="cat-filter-regione" onchange="loadCatalogo()">
@@ -1046,7 +1083,7 @@
     </select>
     <span class="cat-total" id="cat-total"></span>
   </div>
-  <div class="cat-grid" id="cat-grid">
+  <div class="cat-grid elenco" id="cat-grid">
     <div class="empty-state"><h3>Caricamento...</h3></div>
   </div>
 </div>
@@ -1759,6 +1796,12 @@ function setTab(tab) {
   const isLista = !isCat && !isQui && !isGia;
   const f = document.getElementById('filtri-cantina');
   if (f) f.style.display = isLista ? 'flex' : 'none';
+  const ord = document.getElementById('ordine');
+  if (ord) ord.style.display = isLista ? 'flex' : 'none';
+  const hs = document.getElementById('header-sub');
+  if (hs) hs.style.display = isLista ? '' : 'none';
+  const ha = document.querySelector('.header-actions');
+  if (ha) ha.style.display = isLista ? '' : 'none';
   const pd = document.querySelector('.piede');
   if (pd) pd.style.display = isLista ? 'block' : 'none';   // la chiave solo in Cantina
   document.getElementById('catalog-section').style.display = isCat ? 'block' : 'none';
@@ -2051,9 +2094,57 @@ function rigaVino(v) {
     </div>`;
 }
 
+// ---- ORDINE DELL'ELENCO ----
+let ordineCantina = (() => { try { return localStorage.getItem('eno_ordine') || 'data'; } catch { return 'data'; } })();
+{ const sel = document.getElementById('ordina'); if (sel) sel.value = ordineCantina; }
+function cambiaOrdine(v) {
+  ordineCantina = v;
+  try { localStorage.setItem('eno_ordine', v); } catch {}
+  renderWines();
+}
+const perNome = (a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'it');
+function inGruppi(lista, chiave, ordineChiavi) {
+  const m = new Map();
+  for (const v of lista) { const k = chiave(v); if (!m.has(k)) m.set(k, []); m.get(k).push(v); }
+  const chiavi = [...m.keys()].sort(ordineChiavi);
+  return chiavi.map(k => ({ titolo: k, vini: m.get(k) }));
+}
+// restituisce [{titolo, vini}] secondo l'ordine scelto
+function raggruppa(lista, ordine) {
+  if (ordine === 'nome') return [{ titolo: '', vini: [...lista].sort(perNome) }];
+  if (ordine === 'tipo') {
+    const giro = ['Rosso', 'Bianco', 'Rosato', 'Spumante', 'Passito'];
+    const pos = t => { const i = giro.indexOf(t); return i < 0 ? 99 : i; };
+    return inGruppi([...lista].sort(perNome), v => v.tipologia || 'Altro', (a, b) => pos(a) - pos(b) || a.localeCompare(b, 'it'));
+  }
+  if (ordine === 'regione') {
+    const ultimo = 'Senza regione';
+    return inGruppi([...lista].sort(perNome), v => (v.regione || '').trim() || ultimo,
+      (a, b) => (a === ultimo) - (b === ultimo) || a.localeCompare(b, 'it'));
+  }
+  if (ordine === 'voto') {
+    const nome = n => n ? '★'.repeat(n) : 'Senza voto';
+    return inGruppi([...lista].sort((a, b) => (b.punteggio || 0) - (a.punteggio || 0) || perNome(a, b)),
+      v => nome(Math.max(0, Math.min(5, v.punteggio || 0))), () => 0);
+  }
+  // per data: prima i vini con una data, dal piu' recente; poi quelli senza
+  const valida = v => v.data_degustazione && !isNaN(new Date(v.data_degustazione));
+  const conData = lista.filter(valida).sort((a, b) => new Date(b.data_degustazione) - new Date(a.data_degustazione));
+  const senza = lista.filter(v => !valida(v)).sort(perNome);
+  const out = [];
+  for (const v of conData) {
+    const m = meseDi(v.data_degustazione);
+    if (!out.length || out[out.length - 1].titolo !== m) out.push({ titolo: m, vini: [] });
+    out[out.length - 1].vini.push(v);
+  }
+  if (senza.length) out.push({ titolo: 'Senza data', vini: senza });
+  return out;
+}
+
 function renderWines() {
   const grid = document.getElementById('wine-grid');
   if (!currentWines.length) {
+    const c0 = document.getElementById('ordine-conta'); if (c0) c0.textContent = '';
     grid.innerHTML = `
       <div class="empty-state">
         <h3>Nessun vino trovato</h3>
@@ -2061,15 +2152,13 @@ function renderWines() {
       </div>`;
     return;
   }
-  // prima i vini con una data, dal piu' recente; poi quelli senza
-  const conData = currentWines.filter(v => v.data_degustazione && !isNaN(new Date(v.data_degustazione)))
-    .sort((a, b) => new Date(b.data_degustazione) - new Date(a.data_degustazione));
-  const senza = currentWines.filter(v => !conData.includes(v));
-  let mese = null, html = '';
-  for (const v of [...conData, ...senza]) {
-    const m = meseDi(v.data_degustazione);
-    if (m !== mese) { html += `<h2 class="mese">${m}</h2>`; mese = m; }
-    html += rigaVino(v);
+  const gruppi = raggruppa(currentWines, ordineCantina);
+  const conta = document.getElementById('ordine-conta');
+  if (conta) conta.textContent = currentWines.length === 1 ? '1 vino' : currentWines.length + ' vini';
+  let html = '';
+  for (const g of gruppi) {
+    if (g.titolo) html += `<h2 class="mese">${esc(g.titolo)}<span class="mese-n">${g.vini.length}</span></h2>`;
+    html += g.vini.map(rigaVino).join('');
   }
   grid.innerHTML = html;
 }
@@ -2561,16 +2650,17 @@ async function loadCatalogo() {
     return;
   }
 
-  grid.innerHTML = data.vini.map((v, i) => `
-    <div class="cat-card" style="animation-delay:${i*20}ms" onclick="openCatDetail(${v.id})">
-      <div class="cat-card-header">
-        <span class="card-tipo-badge tipo-${(v.tipologia||'altro').toLowerCase()}">${v.tipologia||'Vino'}</span>
-        <span class="denom-badge denom-${(v.denominazione||'').toLowerCase()}">${v.denominazione}</span>
+  grid.innerHTML = data.vini.map(v => `
+    <div class="riga riga-cat" role="button" tabindex="0" onclick="openCatDetail(${v.id})"
+      onkeydown="if(event.key==='Enter')openCatDetail(${v.id})">
+      <div class="riga-testo">
+        <div class="riga-nome">${esc(v.nome)}</div>
+        <div class="riga-tipo">${pallino(v.tipologia)}<span>${esc([v.denominazione, v.tipologia, v.regione].filter(Boolean).join(' · '))}</span></div>
+        ${v.uvaggio ? `<div class="riga-sub riga-uva">${esc(v.uvaggio.substring(0, 60))}${v.uvaggio.length > 60 ? '…' : ''}</div>` : ''}
       </div>
-      <div class="cat-nome">${v.nome}</div>
-      <div class="cat-regione">${v.regione}</div>
-      ${v.uvaggio ? `<div class="cat-uvaggio">${v.uvaggio.substring(0,50)}${v.uvaggio.length>50?'...':''}</div>` : ''}
-      <button class="btn-add-from-cat" onclick="event.stopPropagation();addFromCatalog(${v.id})" title="Aggiungi alla tua cantina">＋ Aggiungi</button>
+      <button class="btn-tondo piccolo" onclick="event.stopPropagation();addFromCatalog(${v.id})"
+        aria-label="Aggiungi ${esc(v.nome)} alla tua cantina" title="Aggiungi alla tua cantina">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
   `).join('');
 }

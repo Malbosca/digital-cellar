@@ -2,7 +2,7 @@
 // Scopo: la app deve aprirsi anche senza rete (cantina interrata, roaming spento)
 // e le foto scattate offline non devono andare perse.
 
-const CACHE = 'eno-v16';
+const CACHE = 'eno-v17';
 const GUSCIO = ['/', '/index.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
