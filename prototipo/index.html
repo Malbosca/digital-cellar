@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Digital Cellar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  .ms { font-family: 'Material Symbols Outlined'; font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; font-size: 22px; line-height: 1; vertical-align: middle; }
+  .ms-filled { font-variation-settings: 'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #fcf9f3; --bg2: #f6f3ed; --bg3: #f0eee8; --bg4: #e5e2dc;
+    --primary: #290001; --primary-c: #4e0707;
+    --secondary: #5f5e5e; --outline: #88726f; --outline-v: #dbc0bd;
+    --on-bg: #1c1c18; --surface-dim: #dcdad4;
+    --error: #ba1a1a;
+  }
+  body { background: var(--bg); color: var(--on-bg); font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+  .serif { font-family: 'Noto Serif', serif; }
+  .app { width: 100%; max-width: 430px; margin: 0 auto; min-height: 100dvh; background: var(--bg); position: relative; }
+  .screen { display: none; flex-direction: column; min-height: 100dvh; }
+  .screen.active { display: flex; }
+  .topbar { background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 0.5px solid var(--outline-v); position: sticky; top: 0; z-index: 10; }
+  .topbar-title { font-family: 'Noto Serif', serif; font-size: 18px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+  .topbar-btn { background: none; border: none; cursor: pointer; color: var(--primary); padding: 4px; display: flex; }
+  .scrollable { flex: 1; overflow-y: auto; padding-bottom: 100px; }
+  .bottomnav { position: sticky; bottom: 0; background: rgba(252,249,243,0.92); backdrop-filter: blur(12px); border-top: 0.5px solid rgba(41,0,1,0.1); display: flex; justify-content: space-around; padding: 10px 0 18px; z-index: 10; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; cursor: pointer; color: var(--secondary); font-family: 'Manrope', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 16px; }
+  .nav-item.active { color: var(--primary); font-weight: 700; }
+  .tag { display: inline-block; padding: 5px 16px; border-radius: 999px; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; }
+  .tag-active { background: var(--primary); color: #fff; }
+  .tag-inactive { background: var(--bg3); color: var(--secondary); }
+  .wine-card { cursor: pointer; padding: 0 0 28px; }
+  .wine-card-img { aspect-ratio: 3/4; background: var(--bg4); overflow: hidden; position: relative; }
+  .wine-card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: filter 0.4s; }
+  .wine-card:hover .wine-card-img img { filter: grayscale(0%); }
+  .star-badge { position: absolute; top: 10px; right: 10px; background: rgba(252,249,243,0.85); backdrop-filter: blur(4px); border-radius: 999px; padding: 3px 10px; display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; }
+  .wine-card-info { padding: 12px 8px 0; }
+  .wine-region { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 4px; }
+  .wine-name { font-family: 'Noto Serif', serif; font-size: 20px; color: var(--primary); }
+  .divider-line { width: 40px; height: 1px; background: var(--outline-v); opacity: 0.4; margin-top: 8px; }
+  .fab { position: sticky; bottom: 80px; display: flex; justify-content: flex-end; padding-right: 20px; pointer-events: none; }
+  .fab button { background: var(--primary); color: #fff; border: none; border-radius: 999px; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 24px rgba(41,0,1,0.3); pointer-events: all; transition: transform 0.15s; }
+  .fab button:active { transform: scale(0.94); }
+  .detail-hero { height: 320px; position: relative; overflow: hidden; }
+  .detail-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,28,24,0.75) 0%, transparent 50%); }
+  .detail-hero-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; }
+  .hero-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(252,249,243,0.85); display: block; margin-bottom: 6px; }
+  .hero-title { font-family: 'Noto Serif', serif; font-size: 28px; color: #fcf9f3; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .hero-badges { display: flex; gap: 10px; }
+  .hero-badge { background: rgba(252,249,243,0.12); backdrop-filter: blur(8px); border: 0.5px solid rgba(252,249,243,0.2); padding: 8px 14px; }
+  .hero-badge-label { font-size: 8px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(252,249,243,0.7); display: block; }
+  .hero-badge-value { font-family: 'Noto Serif', serif; font-size: 18px; color: #fcf9f3; }
+  .detail-content { padding: 24px 20px; }
+  .detail-section { margin-bottom: 28px; }
+  .detail-section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 14px; display: block; }
+  .rating-big { font-family: 'Noto Serif', serif; font-size: 72px; color: var(--primary); line-height: 1; }
+  .taste-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .taste-tag { padding: 6px 16px; border-radius: 999px; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--bg3); color: var(--secondary); }
+  .taste-tag.highlight { background: var(--primary); color: #fff; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .spec-card { background: var(--bg3); padding: 18px; }
+  .spec-card:nth-child(odd) { background: var(--bg4); }
+  .spec-label { font-size: 8px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 8px; }
+  .spec-value { font-family: 'Noto Serif', serif; font-size: 26px; color: var(--primary); }
+  .scan-screen { background: #1c1c18; min-height: 100dvh; }
+  .scan-topbar { background: transparent; border: none; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .scan-topbar-title { font-family: 'Noto Serif', serif; font-size: 18px; font-weight: 700; color: #fcf9f3; letter-spacing: -0.02em; }
+  .scan-topbar-btn { background: none; border: none; cursor: pointer; color: #fcf9f3; display: flex; }
+  .scan-viewport { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; min-height: 400px; }
+  .scan-hint { text-align: center; margin-bottom: 28px; }
+  .scan-hint-sub { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(252,249,243,0.6); display: block; margin-bottom: 6px; }
+  .scan-hint-title { font-family: 'Noto Serif', serif; font-size: 22px; color: #fcf9f3; }
+  .scan-frame { width: 200px; height: 260px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .corner { position: absolute; width: 28px; height: 28px; border-color: #fcf9f3; border-style: solid; }
+  .c-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
+  .c-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
+  .c-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+  .c-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+  .scan-line { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: rgba(252,249,243,0.5); animation: scanAnim 2s ease-in-out infinite; }
+  @keyframes scanAnim { 0%,100% { top: 0; } 50% { top: calc(100% - 2px); } }
+  .scan-status { margin-top: 18px; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(252,249,243,0.5); }
+  .scan-actions { padding: 20px 20px 30px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .scan-btns { display: flex; align-items: center; gap: 44px; }
+  .scan-side-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; color: rgba(252,249,243,0.85); font-family: 'Manrope', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .scan-side-icon { width: 46px; height: 46px; border-radius: 50%; border: 0.5px solid rgba(252,249,243,0.3); display: flex; align-items: center; justify-content: center; }
+  .scan-capture { width: 72px; height: 72px; border-radius: 50%; background: #fcf9f3; padding: 4px; border: none; cursor: pointer; transition: transform 0.15s; }
+  .scan-capture:active { transform: scale(0.9); }
+  .scan-capture-inner { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; }
+  .scan-manual { background: rgba(252,249,243,0.1); border: 0.5px solid rgba(252,249,243,0.08); border-radius: 999px; padding: 8px 24px; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fcf9f3; cursor: pointer; background: none; }
+  .scan-bottomnav { background: rgba(28,28,24,0.85); border-top: 0.5px solid rgba(252,249,243,0.1); }
+  .scan-bottomnav .nav-item { color: rgba(252,249,243,0.5); }
+  .scan-bottomnav .nav-item.active { color: #fcf9f3; }
+  .profile-hero { display: flex; align-items: flex-start; gap: 20px; padding: 28px 20px 24px; }
+  .profile-avatar { width: 80px; height: 112px; overflow: hidden; background: var(--bg4); flex-shrink: 0; position: relative; }
+  .profile-since { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 6px; }
+  .profile-name { font-family: 'Noto Serif', serif; font-size: 28px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 8px; }
+  .profile-bio { font-style: italic; color: var(--secondary); font-size: 12px; line-height: 1.5; }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid rgba(41,0,1,0.08); border-bottom: 0.5px solid rgba(41,0,1,0.08); }
+  .stat-cell { padding: 18px 0; display: flex; flex-direction: column; align-items: center; border-right: 0.5px solid rgba(41,0,1,0.08); background: var(--bg2); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-label { font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin-bottom: 6px; text-align: center; }
+  .stat-value { font-family: 'Noto Serif', serif; font-size: 26px; color: var(--primary); font-weight: 700; }
+  .variety-list { padding: 24px 20px 0; }
+  .variety-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 0.5px solid var(--outline-v); }
+  .variety-left { display: flex; align-items: center; gap: 16px; }
+  .variety-num { font-family: 'Noto Serif', serif; font-style: italic; font-size: 16px; color: var(--secondary); opacity: 0.4; width: 24px; }
+  .variety-name { font-family: 'Noto Serif', serif; font-size: 18px; color: var(--primary); }
+  .variety-region { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin-top: 2px; }
+  .settings-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: rgba(240,238,232,0.4); border: none; cursor: pointer; margin-bottom: 8px; font-family: 'Manrope', sans-serif; text-align: left; }
+  .settings-btn-left { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; color: var(--primary); }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(28,28,24,0.6); z-index: 100; align-items: flex-end; justify-content: center; }
+  .modal.open { display: flex; }
+  .modal-sheet { background: var(--bg); width: 100%; max-width: 430px; border-radius: 12px 12px 0 0; padding: 24px 20px 40px; max-height: 80vh; overflow-y: auto; }
+  .modal-handle { width: 36px; height: 3px; background: var(--surface-dim); border-radius: 2px; margin: 0 auto 20px; }
+  .modal-title { font-family: 'Noto Serif', serif; font-size: 22px; color: var(--primary); margin-bottom: 6px; }
+  .modal-sub { font-size: 11px; color: var(--secondary); margin-bottom: 20px; }
+  .modal-form label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 5px; }
+  .modal-form input, .modal-form select, .modal-form textarea { width: 100%; border: 0.5px solid var(--outline-v); background: var(--bg2); padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 13px; color: var(--on-bg); margin-bottom: 14px; outline: none; }
+  .modal-form textarea { height: 70px; resize: none; }
+  .modal-submit { background: var(--primary); color: #fff; border: none; padding: 14px 28px; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; width: 100%; margin-top: 6px; }
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--secondary); }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 16px; scrollbar-width: none; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .wine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding: 0 20px; }
+  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--on-bg); color: #fcf9f3; padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 500; z-index: 200; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+  .section-header { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 20px 16px; }
+  .section-header-title { font-family: 'Noto Serif', serif; font-size: 22px; color: var(--primary); }
+  .settings-list { padding: 0 20px; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="screen active" id="screen-collection">
+    <div class="topbar">
+      <button class="topbar-btn"><span class="ms">menu</span></button>
+      <span class="topbar-title">The Digital Cellar</span>
+      <button class="topbar-btn"><span class="ms">search</span></button>
+    </div>
+    <div class="scrollable">
+      <div style="padding: 20px 20px 0;">
+        <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 8px;">Archivio Personale</span>
+        <h2 class="serif" style="font-size: 42px; color: var(--primary); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 16px;">Selezioni <br><em style="font-weight: 400;">Curate</em></h2>
+      </div>
+      <div class="filter-row">
+        <span class="tag tag-active" onclick="filterWines('all', this)">Tutti</span>
+        <span class="tag tag-inactive" onclick="filterWines('rosso', this)">Rosso</span>
+        <span class="tag tag-inactive" onclick="filterWines('bianco', this)">Bianco</span>
+        <span class="tag tag-inactive" onclick="filterWines('spumante', this)">Spumante</span>
+      </div>
+      <div class="wine-grid" id="wine-grid"></div>
+      <div id="empty-collection" class="empty-state" style="display:none;">
+        <span class="ms" style="font-size:48px;opacity:0.3;display:block;margin-bottom:16px;">wine_bar</span>
+        <p class="serif" style="font-size: 18px; color: var(--primary); margin-bottom: 6px;">Cantina vuota</p>
+        <p style="font-size: 12px;">Aggiungi il tuo primo vino con il pulsante +</p>
+      </div>
+    </div>
+    <div class="fab">
+      <button onclick="openAddModal()"><span class="ms" style="font-size:26px;">add</span></button>
+    </div>
+    <nav class="bottomnav">
+      <button class="nav-item active" onclick="navigate('collection')"><span class="ms ms-filled">inventory_2</span>Collezione</button>
+      <button class="nav-item" onclick="navigate('scan')"><span class="ms">center_focus_strong</span>Scansiona</button>
+      <button class="nav-item" onclick="navigate('profile')"><span class="ms">person</span>Profilo</button>
+    </nav>
+  </div>
+
+  <div class="screen" id="screen-detail">
+    <div class="topbar">
+      <button class="topbar-btn" onclick="navigate('collection')"><span class="ms">arrow_back</span></button>
+      <span class="topbar-title">The Digital Cellar</span>
+      <div style="display:flex;gap:12px;">
+        <button class="topbar-btn" onclick="shareWine()"><span class="ms">share</span></button>
+        <button class="topbar-btn" onclick="editCurrentWine()"><span class="ms">edit</span></button>
+      </div>
+    </div>
+    <div class="scrollable" id="detail-content"></div>
+    <nav class="bottomnav">
+      <button class="nav-item" onclick="navigate('collection')"><span class="ms">inventory_2</span>Collezione</button>
+      <button class="nav-item" onclick="navigate('scan')"><span class="ms">center_focus_strong</span>Scansiona</button>
+      <button class="nav-item" onclick="navigate('profile')"><span class="ms">person</span>Profilo</button>
+    </nav>
+  </div>
+
+  <div class="screen scan-screen" id="screen-scan">
+    <div class="scan-topbar">
+      <button class="scan-topbar-btn" onclick="navigate('collection')"><span class="ms" style="color:#fcf9f3;">close</span></button>
+      <span class="scan-topbar-title">The Digital Cellar</span>
+      <button class="scan-topbar-btn"><span class="ms" style="color:#fcf9f3;">flash_on</span></button>
+    </div>
+    <div class="scan-viewport">
+      <div class="scan-hint">
+        <span class="scan-hint-sub">Sommelier AI</span>
+        <h2 class="scan-hint-title">Allinea l'etichetta</h2>
+      </div>
+      <div class="scan-frame">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="scan-line"></div>
+      </div>
+      <p class="scan-status">Riconoscimento attivo</p>
+    </div>
+    <div class="scan-actions">
+      <div class="scan-btns">
+        <button class="scan-side-btn" onclick="openAddModal()">
+          <div class="scan-side-icon"><span class="ms" style="color:#fcf9f3;">photo_library</span></div>Galleria
+        </button>
+        <button class="scan-capture" onclick="simulateScan()">
+          <div class="scan-capture-inner"><span class="ms ms-filled" style="color:var(--primary);font-size:28px;">photo_camera</span></div>
+        </button>
+        <button class="scan-side-btn">
+          <div class="scan-side-icon"><span class="ms" style="color:#fcf9f3;">question_mark</span></div>Guida
+        </button>
+      </div>
+      <button class="scan-manual" onclick="openAddModal()">Inserimento Manuale</button>
+    </div>
+    <nav class="bottomnav scan-bottomnav">
+      <button class="nav-item" onclick="navigate('collection')"><span class="ms">inventory_2</span>Collezione</button>
+      <button class="nav-item active"><span class="ms ms-filled">center_focus_strong</span>Scansiona</button>
+      <button class="nav-item" onclick="navigate('profile')"><span class="ms">person</span>Profilo</button>
+    </nav>
+  </div>
+
+  <div class="screen" id="screen-profile">
+    <div class="topbar">
+      <button class="topbar-btn"><span class="ms">menu</span></button>
+      <span class="topbar-title">The Digital Cellar</span>
+      <button class="topbar-btn"><span class="ms">search</span></button>
+    </div>
+    <div class="scrollable">
+      <div class="profile-hero">
+        <div class="profile-avatar" style="position:relative;">
+          <div style="width:80px;height:112px;background:var(--bg4);display:flex;align-items:center;justify-content:center;">
+            <span class="ms" style="font-size:48px;color:var(--outline);">person</span>
+          </div>
+          <div style="position:absolute;bottom:-10px;right:-10px;background:var(--primary);padding:5px;display:flex;">
+            <span class="ms ms-filled" style="color:#fff;font-size:16px;">verified</span>
+          </div>
+        </div>
+        <div style="padding-top:8px;">
+          <span class="profile-since">Sommelier dal 2020</span>
+          <div class="profile-name">La Mia Cantina</div>
+          <p class="profile-bio">"Ogni bottiglia racconta una storia. Quella del territorio, dell'annata, del produttore."</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-cell"><span class="stat-label">Bottiglie</span><span class="stat-value serif" id="stat-bottles">0</span></div>
+        <div class="stat-cell"><span class="stat-label">Tipi</span><span class="stat-value serif" id="stat-regions">0</span></div>
+        <div class="stat-cell"><span class="stat-label">Voto medio</span><span class="stat-value serif" id="stat-avg">—</span></div>
+      </div>
+      <div class="section-header"><span class="section-header-title serif">Varietà preferite</span></div>
+      <div id="variety-list" class="variety-list"></div>
+      <div class="settings-list">
+        <div class="section-header" style="padding-top:28px;"><span class="section-header-title serif">Impostazioni</span></div>
+        <button class="settings-btn"><div class="settings-btn-left"><span class="ms" style="color:var(--secondary);">settings</span>Impostazioni cantina</div><span class="ms" style="color:var(--outline);">chevron_right</span></button>
+        <button class="settings-btn"><div class="settings-btn-left"><span class="ms" style="color:var(--secondary);">notifications</span>Notifiche degustazione</div><span class="ms" style="color:var(--outline);">chevron_right</span></button>
+        <button class="settings-btn" onclick="clearAll()"><div class="settings-btn-left"><span class="ms" style="color:var(--error);">delete_forever</span><span style="color:var(--error);">Svuota cantina</span></div><span class="ms" style="color:var(--outline);">chevron_right</span></button>
+      </div>
+    </div>
+    <nav class="bottomnav">
+      <button class="nav-item" onclick="navigate('collection')"><span class="ms">inventory_2</span>Collezione</button>
+      <button class="nav-item" onclick="navigate('scan')"><span class="ms">center_focus_strong</span>Scansiona</button>
+      <button class="nav-item active"><span class="ms ms-filled">person</span>Profilo</button>
+    </nav>
+  </div>
+</div>
+
+<div class="modal" id="add-modal" onclick="closeModalOutside(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title serif" id="modal-title">Aggiungi vino</div>
+    <p class="modal-sub" id="modal-sub">Inserisci i dati del vino manualmente</p>
+    <div class="modal-form">
+      <input type="hidden" id="edit-id" value="">
+      <label>Nome vino *</label>
+      <input type="text" id="f-name" placeholder="es. Barolo Cannubi 2018">
+      <label>Produttore / Cantina</label>
+      <input type="text" id="f-producer" placeholder="es. Giacomo Conterno">
+      <label>Regione / Zona</label>
+      <input type="text" id="f-region" placeholder="es. Langhe, Piemonte">
+      <label>Annata</label>
+      <input type="number" id="f-vintage" placeholder="es. 2019" min="1900" max="2030">
+      <label>Tipo</label>
+      <select id="f-type">
+        <option value="rosso">Rosso</option>
+        <option value="bianco">Bianco</option>
+        <option value="spumante">Spumante</option>
+        <option value="rosato">Rosato</option>
+      </select>
+      <label>Voto personale (1-100)</label>
+      <input type="number" id="f-rating" placeholder="es. 92" min="1" max="100">
+      <label>Note di degustazione</label>
+      <textarea id="f-notes" placeholder="Aromi, sapore, struttura, abbinamenti..."></textarea>
+      <button class="modal-submit" onclick="saveWine()" id="modal-save-btn">Aggiungi alla cantina</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let wines = JSON.parse(localStorage.getItem('digitalCellar') || '[]');
+let currentFilter = 'all';
+let currentWineId = null;
+let editMode = false;
+
+function getWineColor(id) {
+  const colors = ['#8b1a1a','#1a4a8b','#1a7a4a','#6b1a6b','#8b5a1a','#2a5a5a'];
+  let h = 0; for(let c of id) h = ((h<<5)-h)+c.charCodeAt(0);
+  return colors[Math.abs(h) % colors.length];
+}
+
+function renderWineCard(wine) {
+  const col = getWineColor(wine.id);
+  return `<div class="wine-card" onclick="openDetail('${wine.id}')">
+    <div class="wine-card-img">
+      <div style="width:100%;height:100%;background:${col};display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;">
+        <span class="ms ms-filled" style="font-size:80px;color:rgba(255,255,255,0.15);">wine_bar</span>
+      </div>
+      ${wine.rating ? `<div class="star-badge"><span class="ms ms-filled" style="font-size:12px;color:var(--primary);">star</span>${wine.rating}</div>` : ''}
+    </div>
+    <div class="wine-card-info">
+      <span class="wine-region">${wine.region || wine.type}</span>
+      <div class="wine-name serif">${wine.name}</div>
+      <div class="divider-line"></div>
+    </div>
+  </div>`;
+}
+
+function renderCollection() {
+  const grid = document.getElementById('wine-grid');
+  const empty = document.getElementById('empty-collection');
+  let filtered = currentFilter === 'all' ? wines : wines.filter(w => w.type === currentFilter);
+  if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; }
+  else { empty.style.display = 'none'; grid.innerHTML = filtered.map(renderWineCard).join(''); }
+}
+
+function filterWines(type, el) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-row .tag').forEach(t => t.className = 'tag tag-inactive');
+  el.className = 'tag tag-active';
+  renderCollection();
+}
+
+function openDetail(id) {
+  currentWineId = id;
+  const wine = wines.find(w => w.id === id);
+  if (!wine) return;
+  const col = getWineColor(id);
+  const tasteTags = wine.notes ? wine.notes.split(',').map(t => t.trim()).filter(Boolean) : [];
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-hero">
+      <div style="width:100%;height:100%;background:${col};display:flex;align-items:center;justify-content:center;">
+        <span class="ms ms-filled" style="font-size:120px;color:rgba(255,255,255,0.12);">wine_bar</span>
+      </div>
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-content">
+        <span class="hero-label">${wine.region || wine.type}</span>
+        <h2 class="hero-title">${wine.name}</h2>
+        <div class="hero-badges">
+          ${wine.vintage ? `<div class="hero-badge"><span class="hero-badge-label">Annata</span><span class="hero-badge-value serif">${wine.vintage}</span></div>` : ''}
+          <div class="hero-badge"><span class="hero-badge-label">Tipo</span><span class="hero-badge-value serif">${wine.type.charAt(0).toUpperCase()+wine.type.slice(1)}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="detail-content">
+      ${wine.rating ? `<div class="detail-section"><span class="detail-section-label">Voto personale</span><div style="display:flex;align-items:baseline;gap:8px;"><span class="rating-big">${wine.rating}</span><span style="font-size:18px;color:var(--secondary);">/ 100</span></div></div>` : ''}
+      ${wine.producer ? `<div class="detail-section" style="background:var(--bg2);padding:20px;margin:0 -20px 28px;padding-left:20px;padding-right:20px;"><span class="detail-section-label">Produttore</span><div class="serif" style="font-size:22px;color:var(--on-bg);">${wine.producer}</div></div>` : ''}
+      ${tasteTags.length ? `<div class="detail-section"><span class="detail-section-label">Note di degustazione</span><div class="taste-tags">${tasteTags.map((t,i) => `<span class="taste-tag${i===0?' highlight':''}">${t}</span>`).join('')}</div></div>` : ''}
+      <div class="spec-grid" style="margin-top:24px;">
+        ${wine.vintage ? `<div class="spec-card"><span class="spec-label">Annata</span><span class="spec-value serif">${wine.vintage}</span></div>` : ''}
+        <div class="spec-card"><span class="spec-label">Tipo</span><span class="spec-value serif" style="font-size:20px;">${wine.type.charAt(0).toUpperCase()+wine.type.slice(1)}</span></div>
+      </div>
+      <button onclick="deleteWine('${wine.id}')" style="width:100%;margin-top:32px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:0.5px solid rgba(186,26,26,0.2);background:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--error);">
+        <span class="ms" style="font-size:18px;color:var(--error);">delete</span>Rimuovi dalla cantina
+      </button>
+    </div>`;
+  navigate('detail');
+}
+
+function navigate(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  if (screen === 'collection') renderCollection();
+  if (screen === 'profile') renderProfile();
+}
+
+function openAddModal(prefill) {
+  editMode = false;
+  document.getElementById('edit-id').value = '';
+  document.getElementById('modal-title').textContent = 'Aggiungi vino';
+  document.getElementById('modal-sub').textContent = 'Inserisci i dati del vino manualmente';
+  document.getElementById('modal-save-btn').textContent = 'Aggiungi alla cantina';
+  ['name','producer','region','vintage','notes'].forEach(f => document.getElementById('f-'+f).value = prefill?.[f]||'');
+  document.getElementById('f-type').value = prefill?.type || 'rosso';
+  document.getElementById('f-rating').value = prefill?.rating || '';
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function editCurrentWine() {
+  const wine = wines.find(w => w.id === currentWineId);
+  if (!wine) return;
+  editMode = true;
+  document.getElementById('edit-id').value = wine.id;
+  document.getElementById('modal-title').textContent = 'Modifica vino';
+  document.getElementById('modal-sub').textContent = 'Aggiorna i dati del vino';
+  document.getElementById('modal-save-btn').textContent = 'Salva modifiche';
+  document.getElementById('f-name').value = wine.name;
+  document.getElementById('f-producer').value = wine.producer || '';
+  document.getElementById('f-region').value = wine.region || '';
+  document.getElementById('f-vintage').value = wine.vintage || '';
+  document.getElementById('f-type').value = wine.type || 'rosso';
+  document.getElementById('f-rating').value = wine.rating || '';
+  document.getElementById('f-notes').value = wine.notes || '';
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function saveWine() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { showToast('Inserisci il nome del vino'); return; }
+  const editId = document.getElementById('edit-id').value;
+  const wine = {
+    id: editId || Date.now().toString(36)+Math.random().toString(36).slice(2),
+    name, producer: document.getElementById('f-producer').value.trim(),
+    region: document.getElementById('f-region').value.trim(),
+    vintage: document.getElementById('f-vintage').value,
+    type: document.getElementById('f-type').value,
+    rating: document.getElementById('f-rating').value,
+    notes: document.getElementById('f-notes').value.trim(),
+    addedAt: editId ? (wines.find(w=>w.id===editId)?.addedAt || Date.now()) : Date.now()
+  };
+  if (editId) { const idx = wines.findIndex(w => w.id === editId); if (idx !== -1) wines[idx] = wine; showToast('Vino aggiornato'); }
+  else { wines.unshift(wine); showToast('Vino aggiunto alla cantina'); }
+  localStorage.setItem('digitalCellar', JSON.stringify(wines));
+  document.getElementById('add-modal').classList.remove('open');
+  if (editId) openDetail(editId); else navigate('collection');
+}
+
+function deleteWine(id) {
+  wines = wines.filter(w => w.id !== id);
+  localStorage.setItem('digitalCellar', JSON.stringify(wines));
+  showToast('Vino rimosso'); navigate('collection');
+}
+
+function clearAll() {
+  if (!confirm('Svuotare tutta la cantina?')) return;
+  wines = []; localStorage.setItem('digitalCellar', JSON.stringify(wines));
+  showToast('Cantina svuotata'); renderCollection(); renderProfile();
+}
+
+function renderProfile() {
+  document.getElementById('stat-bottles').textContent = wines.length;
+  const types = [...new Set(wines.map(w => w.type).filter(Boolean))];
+  document.getElementById('stat-regions').textContent = types.length;
+  const rated = wines.filter(w => w.rating);
+  document.getElementById('stat-avg').textContent = rated.length ? (rated.reduce((a,b)=>a+Number(b.rating),0)/rated.length).toFixed(1) : '—';
+  const typeCounts = {};
+  wines.forEach(w => { if(w.type) typeCounts[w.type] = (typeCounts[w.type]||0)+1; });
+  const sorted = Object.entries(typeCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const typeLabels = {rosso:'Rosso',bianco:'Bianco',spumante:'Spumante',rosato:'Rosato'};
+  document.getElementById('variety-list').innerHTML = sorted.length
+    ? sorted.map(([type,count],i) => `<div class="variety-item"><div class="variety-left"><span class="variety-num">${String(i+1).padStart(2,'0')}</span><div><div class="variety-name serif">${typeLabels[type]||type}</div><div class="variety-region">${count} bottiglia${count>1?'e':''}</div></div></div></div>`).join('')
+    : '<p style="padding:16px 0;color:var(--secondary);font-size:13px;">Aggiungi vini per vedere le statistiche</p>';
+}
+
+function simulateScan() {
+  const samples = [
+    {name:'Barolo Cannubi 2019',producer:'Bartolo Mascarello',region:'Langhe, Piemonte',vintage:'2019',type:'rosso',rating:'96',notes:'Ciliegia, rosa, spezie, tabacco, terroso'},
+    {name:'Brunello di Montalcino 2017',producer:'Biondi Santi',region:'Montalcino, Toscana',vintage:'2017',type:'rosso',rating:'95',notes:'Frutti rossi, cuoio, balsamico, elegante'},
+    {name:'Soave Classico 2022',producer:'Pieropan',region:'Soave, Veneto',vintage:'2022',type:'bianco',rating:'90',notes:'Mandorla, fiori bianchi, minerale, fresco'},
+    {name:'Franciacorta DOCG',producer:"Ca' del Bosco",region:'Franciacorta, Lombardia',vintage:'2020',type:'spumante',rating:'93',notes:'Agrumi, pane tostato, perlage fine, persistente'},
+  ];
+  const s = samples[Math.floor(Math.random()*samples.length)];
+  showToast('Etichetta riconosciuta!');
+  setTimeout(() => openAddModal(s), 800);
+}
+
+function shareWine() { showToast('Link copiato negli appunti'); }
+function closeModalOutside(e) { if(e.target === e.currentTarget) document.getElementById('add-modal').classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+renderCollection();
+</script>
+</body>
+</html>
