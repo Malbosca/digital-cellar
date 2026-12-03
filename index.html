@@ -1,494 +1,2464 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!-- v4-qui -->
 <html lang="it">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>The Digital Cellar</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EnoRicordo — La tua memoria del vino</title>
+<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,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">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyQTBBMEEiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIyMiIgcng9IjE4IiByeT0iMTAiIGZpbGw9IiM4QjFBMUEiLz4KICA8cGF0aCBkPSJNMTQsMjIgUTEyLDM0IDE4LDQ0IFEyMyw1MiAzMiw1NCBRNDEsNTIgNDYsNDQgUTUyLDM0IDUwLDIyIFoiIGZpbGw9IiM2QjE1MTUiLz4KICA8cGF0aCBkPSJNMTQsMjIgUTIwLDMwIDI4LDM0IFEzMiwzNiAzNiwzNCBRNDQsMzAgNTAsMjIgWiIgZmlsbD0iI0EwMjAyMCIvPgogIDxlbGxpcHNlIGN4PSIzMiIgY3k9IjIyIiByeD0iMTgiIHJ5PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzAzMDJBIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cmVjdCB4PSIyOSIgeT0iNTQiIHdpZHRoPSI2IiBoZWlnaHQ9IjciIHJ4PSIxLjUiIGZpbGw9IiM0QTBEMEQiLz4KICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSI2MSIgcng9IjEwIiByeT0iMyIgZmlsbD0iIzRBMEQwRCIvPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjAiIHI9IjIiIGZpbGw9IiNFMDUwNTAiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjM0IiBjeT0iMTUiIHI9IjEuNSIgZmlsbD0iI0UwNjA2MCIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTTQwLDI4IFE0NiwyMCA0MywxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzlBODRDIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDMiIGN5PSIxNCIgcj0iMiIgZmlsbD0iI0M5QTg0QyIvPgogIDxwYXRoIGQ9Ik00MywxNCBRNDcsMTEgNDUsOCBNNDMsMTQgUTQ3LDEzIDQ5LDExIiBmaWxsPSJub25lIiBzdHJva2U9IiNDOUE4NEMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAJcElEQVR4nNWbW2xcVxWGv7XPxTPj8TW1c3WlKG3SJm1J04pK0D5UrUgLiIKgVPAGQn3gASEqeClPIITEGyAQj5QHRClFFAnUCpCgVUtpG6nk5qZJWhInDr6M7fF4Lue2Fw+2U8ceX3LOzIR+kiX7XPZa+z97r73WPsfC5shthcIRgcdQfcDAThXZA3Rv4d5OEghMK5xA5G/G2mdP1utjm90kG507mM8/jjHfR3V/Cx3tCAKJqj6biHz7TK02vsF1a7mjq2ufdZxfAx9tm4edY15Unz5Vr/8M0NUn1whwKJ+/X0WeB4Y74V2nEPhVrlb72jGIVh3/gEPF4oNq7UuA11HvOscf87XaF1aK4Cz/ciCX22vgJaDnhrjWGQ7Evt83FUUvLh9YFkC2+/6LwIcu2KXgvmHfPzsVRSdgaQrcns8/ISK/ubF+bY2RkSJGhAsXK1mamXU8b9+JcnnWACLGfK9F/rWdgYEuvvLV2zI3k4ThdwDMbYXCkQ/TOn/iRImBgRx9fX62hkS+cQiKxoHPtsa1ziErlvNbbuljZKSYppmCzec/7VrV+0U2SghbgxFhyHPZ7nvkRMg7hi4xAARqqSeWhioTQchUnGB1Tc4CwJG7h5iZDagsRBw9ejOPPnIzP/7J8VQ+iTGfk4Pd3e+iemvqnq2DZ4QD+RyHiwVuyecY9DwaSUI1TlAFq4ouPUlBMEYQoNt1yDkOM1HEuVqDt6s1ug/28KUv78dxBMc1vPXmJHv39lKeD3jmmTNMTdVT+ahwXA4WChUg1RhqxkiXz9HBPu7oLlCJY6phTCWKacQJttlDFaGvuGi+vLAAqjgi5FyHoudQ9Fx2PbUPKbpXbzl+vMRf/jrGyZMzmXwVKLu0qPO7u3yeGN7GLt9luh5yqjRPvM4wXkl/sciu4eFlh5irVEhUqUYx1ShmgoBhq1dT06Qa89ufn+ZyGK3b5lZR6DNZGzEifHJbP98a2YETW06XKkzUgi11fqucfX6MuBoDUP53madu3smj2/oxLYhdcrBQSO2pI8LXdw8z7LqMzdeImo7xzTxYOwWaXwcf+8FhJt4sMfbCZUZ68lyJY34xPkmSQezUI8AIPLlziJuMw/vllJ0HUKVcqVCuVNbvPIBCY7pBbtAntJb3ylW2uy5P7hxK3wkyCPBQfx+7fY+L8zV0heMD3d3cOTLCnSMjDHS3dtPIxopxFoe9AhfKVfb4Hg8O9KZuM5UAvjEcHezlcqWOXXVuz+AgvuPgOw57BgdTO9bUbq9LuBBf/dsClxcaPLqtH9+kiwepBNifz1FLLI1kdffbh5NzyPX7NErBNcfrcUI9Trg1n0vVbioBdvguUZQ0PTdWKhEmCWGSMFYqpXKqGQP7e8AIs2fXVoFBlLDTT7eH425+yVoMgDEM+U0KkjjmvxMTwOK2UtNrUrD73puIqwld4+GaNsWY1MEs1X2zUYxjoJw0HwWtxhvw6T3YQ/mNGVYHnfkkwTUwE6fzJZUAl8KIXs9lIolp2PbHgaFPbEcTZeb1a1PfhrVMJTE9rst4EKZqO5UARuFMpc7dfUXOBwHx5rekJjeSp+9wH6VXponLH6S/kSrngoCP9BcZXajRvNDYnJQCKGerNUJrOTzQw5lGg7CFqe8y4hl2P76HqBwx/ffpq8eXO39koIdGYjm/UMdJmRanEsARQRVen60gwL0DPVwIQ8IWT4ehh4fxhnyuPHcZDRfbjlS5GATcM9CDAv+araCkz+hS3bf8rK0qr83MMxWEPDDUR93Q0pEQl0Mm/zxB9fwCAJG1NAx8fLifiSDknzPlqxsnaa2mWgZXPmdVZbRSY7wecFd/kT7XYTaIiWOLTVsfLDHz2mLQMwK+57CjK0c5jnl5ao7yqqifdj1KJUCz6qscJ7wyXabPczlQLLCnJ09kLfUwphFbQqvX1AwbISL4Rsi5hrzv4hnDWL3BK6Uyc1HzkJu2IkwlQGMDY+Uo5o3Zed6ahb2FHPsKeQYLLp4RrFUiVRKri9tiSwPXIIiAYwTXCI4IkVXqseVUucp/6o01Ncdqgk4KUN+CMQucrzV4v9Zgh+exq8vHF8E1BscsdtgsvZqMsahCYpXYWkJrmYxiLkfRlp/sVnxqRroRYC1WdUs7MhYYjyJKScKI5zHgbmxyPkm4EIbXlWBZVYKUK1AqARRYsJZex9n02mUCazkXBOSjiCHXpcdx8JcEDFWZTxKm45h6io7MW9vZVQBg7joFWKZuLRfDdGnresxnyD9S7wjNdagQ2gozGXxJLcBMkpB9Yzo7kWqmh5FaAAVKcTvLoK0xnSSp5z9kEABg/P9AgKw+ZBKgnCRUOrAfsB4Va5nPGIsyvxm6GN24SDDWAtuZBZiM4xsyChasZbIFUzCzAADngmDzi1rM+TDMFPyWaYkAc9Yy0cGAOJEkmdb+lbREAICzQZC6IrseAlXebTRa1l7LBIiAE43Gup+2tAKryskWb8K2TABYXJZGWzQ3V6PAO2GYedlbTUsFgMVVYTQIWiqCAu8EQVviTOpqcCMm4phEldtzucwGYuB0o0GpTcWXESi3o+HpJOFYrZYpR6hYy7FarW2dB+YNcLFdrddUOVavcy4MrytwRcC5MORYvU6tnSuL6rirIu+gemfbbLCYsl6JInZ7Hrs9j651ttICVcajiEtR1NbXbSsYd4Zd10Xk8+22ZIGytVyKIsrWkqjiiRCrMhnHvB9FnA1D5qzddAe4VYjIL+UQFLVQmAAKHbLLgDH0ilz9dxVlUZy5DiRSKxGRu80pWFDVn3bS8MrOw+IHkn2m5SvyZoyeqlbfNgBBLvdDYHqTG1pGswjQ/s+1r0VVn4alROi92dkyIt/ssA83kldH6/U/wIp/mpqKohNDvj8I3NdKSwJ0idC9NO/7RdZ9l18QISeCu3S+TcGwZJLkU5NJMrPs31XuAa9eKPwO+ExWKwboF6GY4QMmy+LGx5xqq8QIsfbh043GK8sHrnmzcQXsVBQ9N+R5O4B7sljaYQzdxmSa28ujp0uEhewrREmMeex0rfaPlQebvdrRqSj607DrTiNyP9CVxlrPiqGclQSyCvCqtfaR0Vrt7dUnNvTwQKGwy1H9ESJPcJ2FU6umQEWVcvrkaNSofvdkvf779S7Y0iO6K5/fk8AXVeQh4C7gJmBL36YK4C8NY5/FjyeNCIYPanG7/KNKBIQspsWh6vWU1QuoXgLGEXlZRF44Va2ueeKr+R8aV1d6DY8aqQAAAABJRU5ErkJggg==">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#6B1E1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EnoRicordo">
+<link rel="apple-touch-icon" sizes="192x192" href="/icona-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  .ms { font-family: 'Material Symbols Outlined'; font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; font-size: 22px; line-height: 1; vertical-align: middle; }
-  .ms-filled { font-variation-settings: 'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #fcf9f3; --bg2: #f6f3ed; --bg3: #f0eee8; --bg4: #e5e2dc;
-    --primary: #290001; --primary-c: #4e0707;
-    --secondary: #5f5e5e; --outline: #88726f; --outline-v: #dbc0bd;
-    --on-bg: #1c1c18; --surface-dim: #dcdad4;
-    --error: #ba1a1a;
+    --wine: #6B1E1E;
+    --wine-dark: #3D0D0D;
+    --wine-light: #A0363B;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F5EFE0;
+    --cream-dark: #E8DFC8;
+    --ink: #1A0A0A;
+    --fog: #75675C;        /* era #8B7B6E: 3,5:1 sul crema, sotto lo standard */
+    --fog-forte: #594E46;  /* per il testo piccolo (11-12px): 7:1 */
+    --white: #FDFAF5;
+    --glass: rgba(107,30,30,0.06);
+    --shadow: 0 8px 48px rgba(61,13,13,0.18);
   }
-  body { background: var(--bg); color: var(--on-bg); font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
-  .serif { font-family: 'Noto Serif', serif; }
-  .app { width: 100%; max-width: 430px; margin: 0 auto; min-height: 100dvh; background: var(--bg); position: relative; }
-  .screen { display: none; flex-direction: column; min-height: 100dvh; }
-  .screen.active { display: flex; }
-  .topbar { background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 0.5px solid var(--outline-v); position: sticky; top: 0; z-index: 10; }
-  .topbar-title { font-family: 'Noto Serif', serif; font-size: 18px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
-  .topbar-btn { background: none; border: none; cursor: pointer; color: var(--primary); padding: 4px; display: flex; }
-  .scrollable { flex: 1; overflow-y: auto; padding-bottom: 100px; }
-  .bottomnav { position: sticky; bottom: 0; background: rgba(252,249,243,0.92); backdrop-filter: blur(12px); border-top: 0.5px solid rgba(41,0,1,0.1); display: flex; justify-content: space-around; padding: 10px 0 18px; z-index: 10; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; cursor: pointer; color: var(--secondary); font-family: 'Manrope', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 16px; }
-  .nav-item.active { color: var(--primary); font-weight: 700; }
-  .tag { display: inline-block; padding: 5px 16px; border-radius: 999px; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; }
-  .tag-active { background: var(--primary); color: #fff; }
-  .tag-inactive { background: var(--bg3); color: var(--secondary); }
-  .wine-card { cursor: pointer; padding: 0 0 28px; }
-  .wine-card-img { aspect-ratio: 3/4; background: var(--bg4); overflow: hidden; position: relative; }
-  .wine-card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transition: filter 0.4s; }
-  .wine-card:hover .wine-card-img img { filter: grayscale(0%); }
-  .star-badge { position: absolute; top: 10px; right: 10px; background: rgba(252,249,243,0.85); backdrop-filter: blur(4px); border-radius: 999px; padding: 3px 10px; display: flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; }
-  .wine-card-info { padding: 12px 8px 0; }
-  .wine-region { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 4px; }
-  .wine-name { font-family: 'Noto Serif', serif; font-size: 20px; color: var(--primary); }
-  .divider-line { width: 40px; height: 1px; background: var(--outline-v); opacity: 0.4; margin-top: 8px; }
-  .fab { position: sticky; bottom: 80px; display: flex; justify-content: flex-end; padding-right: 20px; pointer-events: none; }
-  .fab button { background: var(--primary); color: #fff; border: none; border-radius: 999px; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 24px rgba(41,0,1,0.3); pointer-events: all; transition: transform 0.15s; }
-  .fab button:active { transform: scale(0.94); }
-  .detail-hero { height: 320px; position: relative; overflow: hidden; }
-  .detail-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,28,24,0.75) 0%, transparent 50%); }
-  .detail-hero-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; }
-  .hero-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(252,249,243,0.85); display: block; margin-bottom: 6px; }
-  .hero-title { font-family: 'Noto Serif', serif; font-size: 28px; color: #fcf9f3; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .hero-badges { display: flex; gap: 10px; }
-  .hero-badge { background: rgba(252,249,243,0.12); backdrop-filter: blur(8px); border: 0.5px solid rgba(252,249,243,0.2); padding: 8px 14px; }
-  .hero-badge-label { font-size: 8px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(252,249,243,0.7); display: block; }
-  .hero-badge-value { font-family: 'Noto Serif', serif; font-size: 18px; color: #fcf9f3; }
-  .detail-content { padding: 24px 20px; }
-  .detail-section { margin-bottom: 28px; }
-  .detail-section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 14px; display: block; }
-  .rating-big { font-family: 'Noto Serif', serif; font-size: 72px; color: var(--primary); line-height: 1; }
-  .taste-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .taste-tag { padding: 6px 16px; border-radius: 999px; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--bg3); color: var(--secondary); }
-  .taste-tag.highlight { background: var(--primary); color: #fff; }
-  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .spec-card { background: var(--bg3); padding: 18px; }
-  .spec-card:nth-child(odd) { background: var(--bg4); }
-  .spec-label { font-size: 8px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 8px; }
-  .spec-value { font-family: 'Noto Serif', serif; font-size: 26px; color: var(--primary); }
-  .scan-screen { background: #1c1c18; min-height: 100dvh; }
-  .scan-topbar { background: transparent; border: none; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-  .scan-topbar-title { font-family: 'Noto Serif', serif; font-size: 18px; font-weight: 700; color: #fcf9f3; letter-spacing: -0.02em; }
-  .scan-topbar-btn { background: none; border: none; cursor: pointer; color: #fcf9f3; display: flex; }
-  .scan-viewport { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; min-height: 400px; }
-  .scan-hint { text-align: center; margin-bottom: 28px; }
-  .scan-hint-sub { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(252,249,243,0.6); display: block; margin-bottom: 6px; }
-  .scan-hint-title { font-family: 'Noto Serif', serif; font-size: 22px; color: #fcf9f3; }
-  .scan-frame { width: 200px; height: 260px; position: relative; display: flex; align-items: center; justify-content: center; }
-  .corner { position: absolute; width: 28px; height: 28px; border-color: #fcf9f3; border-style: solid; }
-  .c-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
-  .c-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
-  .c-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
-  .c-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
-  .scan-line { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: rgba(252,249,243,0.5); animation: scanAnim 2s ease-in-out infinite; }
-  @keyframes scanAnim { 0%,100% { top: 0; } 50% { top: calc(100% - 2px); } }
-  .scan-status { margin-top: 18px; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(252,249,243,0.5); }
-  .scan-actions { padding: 20px 20px 30px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
-  .scan-btns { display: flex; align-items: center; gap: 44px; }
-  .scan-side-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; color: rgba(252,249,243,0.85); font-family: 'Manrope', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .scan-side-icon { width: 46px; height: 46px; border-radius: 50%; border: 0.5px solid rgba(252,249,243,0.3); display: flex; align-items: center; justify-content: center; }
-  .scan-capture { width: 72px; height: 72px; border-radius: 50%; background: #fcf9f3; padding: 4px; border: none; cursor: pointer; transition: transform 0.15s; }
-  .scan-capture:active { transform: scale(0.9); }
-  .scan-capture-inner { width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; }
-  .scan-manual { background: rgba(252,249,243,0.1); border: 0.5px solid rgba(252,249,243,0.08); border-radius: 999px; padding: 8px 24px; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fcf9f3; cursor: pointer; background: none; }
-  .scan-bottomnav { background: rgba(28,28,24,0.85); border-top: 0.5px solid rgba(252,249,243,0.1); }
-  .scan-bottomnav .nav-item { color: rgba(252,249,243,0.5); }
-  .scan-bottomnav .nav-item.active { color: #fcf9f3; }
-  .profile-hero { display: flex; align-items: flex-start; gap: 20px; padding: 28px 20px 24px; }
-  .profile-avatar { width: 80px; height: 112px; overflow: hidden; background: var(--bg4); flex-shrink: 0; position: relative; }
-  .profile-since { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 6px; }
-  .profile-name { font-family: 'Noto Serif', serif; font-size: 28px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 8px; }
-  .profile-bio { font-style: italic; color: var(--secondary); font-size: 12px; line-height: 1.5; }
-  .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 0.5px solid rgba(41,0,1,0.08); border-bottom: 0.5px solid rgba(41,0,1,0.08); }
-  .stat-cell { padding: 18px 0; display: flex; flex-direction: column; align-items: center; border-right: 0.5px solid rgba(41,0,1,0.08); background: var(--bg2); }
-  .stat-cell:last-child { border-right: none; }
-  .stat-label { font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin-bottom: 6px; text-align: center; }
-  .stat-value { font-family: 'Noto Serif', serif; font-size: 26px; color: var(--primary); font-weight: 700; }
-  .variety-list { padding: 24px 20px 0; }
-  .variety-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 0.5px solid var(--outline-v); }
-  .variety-left { display: flex; align-items: center; gap: 16px; }
-  .variety-num { font-family: 'Noto Serif', serif; font-style: italic; font-size: 16px; color: var(--secondary); opacity: 0.4; width: 24px; }
-  .variety-name { font-family: 'Noto Serif', serif; font-size: 18px; color: var(--primary); }
-  .variety-region { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin-top: 2px; }
-  .settings-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: rgba(240,238,232,0.4); border: none; cursor: pointer; margin-bottom: 8px; font-family: 'Manrope', sans-serif; text-align: left; }
-  .settings-btn-left { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; color: var(--primary); }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(28,28,24,0.6); z-index: 100; align-items: flex-end; justify-content: center; }
-  .modal.open { display: flex; }
-  .modal-sheet { background: var(--bg); width: 100%; max-width: 430px; border-radius: 12px 12px 0 0; padding: 24px 20px 40px; max-height: 80vh; overflow-y: auto; }
-  .modal-handle { width: 36px; height: 3px; background: var(--surface-dim); border-radius: 2px; margin: 0 auto 20px; }
-  .modal-title { font-family: 'Noto Serif', serif; font-size: 22px; color: var(--primary); margin-bottom: 6px; }
-  .modal-sub { font-size: 11px; color: var(--secondary); margin-bottom: 20px; }
-  .modal-form label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 5px; }
-  .modal-form input, .modal-form select, .modal-form textarea { width: 100%; border: 0.5px solid var(--outline-v); background: var(--bg2); padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 13px; color: var(--on-bg); margin-bottom: 14px; outline: none; }
-  .modal-form textarea { height: 70px; resize: none; }
-  .modal-submit { background: var(--primary); color: #fff; border: none; padding: 14px 28px; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; width: 100%; margin-top: 6px; }
-  .empty-state { text-align: center; padding: 60px 20px; color: var(--secondary); }
-  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 16px; scrollbar-width: none; }
-  .filter-row::-webkit-scrollbar { display: none; }
-  .wine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding: 0 20px; }
-  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--on-bg); color: #fcf9f3; padding: 10px 20px; border-radius: 999px; font-size: 12px; font-weight: 500; z-index: 200; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
-  .toast.show { opacity: 1; }
-  .section-header { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 20px 16px; }
-  .section-header-title { font-family: 'Noto Serif', serif; font-size: 22px; color: var(--primary); }
-  .settings-list { padding: 0 20px; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .accesso-link { background:var(--cream); border-radius:10px; padding:14px;
+    font-family:'Inter',system-ui,sans-serif; font-size:12px; color:var(--ink);
+    word-break:break-all; line-height:1.6; user-select:all; }
+
+  .chiave-overlay { position:fixed; inset:0; z-index:99999; background:var(--cream);
+    display:flex; align-items:center; justify-content:center; padding:24px; }
+  .chiave-box { max-width:380px; width:100%; text-align:center;
+    background:var(--white); border-radius:18px; padding:32px 24px;
+    box-shadow:var(--shadow); }
+  .chiave-logo { font-size:44px; margin-bottom:8px; }
+  .chiave-box h2 { font-size:30px; color:var(--wine-dark); margin-bottom:8px; font-weight:600; }
+  .chiave-box p { font-size:16px; color:var(--fog); margin-bottom:18px; line-height:1.5; }
+  .chiave-box .search-input { width:100%; }
+  .chiave-aiuto { font-family:'Inter',system-ui,sans-serif; font-size:11px; color:var(--fog);
+    margin-top:14px; line-height:1.6; }
+
+  .badge-coda { position:fixed; top:0; left:0; right:0; z-index:9000;
+    background:var(--wine-dark); color:var(--cream); text-align:center;
+    font-family:'Inter',system-ui,sans-serif; font-size:11px; letter-spacing:.08em;
+    padding:7px 12px; cursor:pointer; align-items:center; justify-content:center; }
+
+  .mini-gps { border:none; background:var(--cream-dark); color:var(--wine);
+    font-family:'Inter',system-ui,sans-serif; font-size:10px; letter-spacing:.06em;
+    padding:3px 8px; border-radius:20px; cursor:pointer; margin-left:8px; }
+  .mini-gps:disabled { opacity:.5; cursor:default; }
+  .card-luogo { font-size:13px; color:var(--fog); font-family:'Inter',system-ui,sans-serif; margin-top:4px; }
+
+  .gia-head { display:flex; gap:12px; padding:16px 48px 0; flex-wrap:wrap; }
+  .gia-esito { padding:14px 48px 0; font-size:17px; }
+  .gia-esito .si { color:var(--wine); font-weight:600; }
+  .gia-esito .no { color:var(--fog); font-style:italic; }
+  .gia-card .cat-nome { padding-right:0; }
+  .gia-quando { font-family:'Inter',system-ui,sans-serif; font-size:11px; letter-spacing:.08em;
+    color:var(--fog); margin-bottom:6px; }
+  .gia-voto { font-size:15px; color:var(--gold); letter-spacing:2px; margin-top:6px; }
+  .gia-nota { font-size:14px; font-style:italic; color:var(--fog); margin-top:6px; line-height:1.5; }
+  @media (max-width: 768px) {
+    .gia-head { padding:12px 20px 0; }
+    .gia-esito { padding:12px 20px 0; }
+  }
+
+  /* --- Cosa si beve qui --- */
+  .qui-head { display:flex; align-items:flex-end; justify-content:space-between;
+    gap:16px; flex-wrap:wrap; margin-bottom:6px; padding:16px 48px 0; }
+  .qui-eyebrow { font-family:'Inter',system-ui,sans-serif; font-size:11px; letter-spacing:.14em;
+    color:var(--fog); margin-bottom:4px; }
+  .qui-comune { font-size:40px; font-weight:600; line-height:1.05; color:var(--wine-dark); }
+  .qui-prov { font-size:17px; color:var(--fog); margin-top:2px; }
+  .qui-note { font-size:15px; color:var(--fog); font-style:italic;
+    margin:10px 0 18px; padding:0 48px; }
+  .qui-card { position:relative; }
+  .qui-card.altrove { opacity:.62; }
+  .qui-badge { position:absolute; top:12px; right:12px; font-family:'Inter',system-ui,sans-serif;
+    font-size:10px; letter-spacing:.1em; padding:3px 8px; border-radius:20px;
+    background:var(--gold-light); color:var(--wine-dark); }
+  .qui-badge.vicino { background:var(--cream-dark); color:var(--fog); }
+  .qui-card .cat-nome { padding-right:72px; }
+  /* i nomi lunghi ("Conegliano Valdobbiadene-Prosecco o...") allargavano la colonna
+     e facevano sbordare la griglia: le celle grid devono poter rimpicciolire */
+  .cat-card { min-width:0; }
+  .cat-card .cat-nome, .cat-card .cat-regione, .cat-card .cat-uvaggio { overflow-wrap:break-word; }
+  /* sotto i 520px due colonne sono troppo strette per nomi come
+     "Conegliano Valdobbiadene-Prosecco": una colonna sola, a tutta larghezza */
+  @media (max-width: 520px) {
+    /* selettori con ID: la regola .cat-grid a 768px viene dopo e altrimenti vince */
+    #qui-grid.cat-grid, #cat-grid.cat-grid, #gia-grid.cat-grid { grid-template-columns: 1fr; }
+    .cat-total { margin-left:0; }   /* spingeva la riga 3px oltre il bordo */
+    #qui-grid .qui-card .cat-nome { padding-right:90px; }
+  }
+  @media (max-width: 768px) {
+    .qui-head { padding:12px 20px 0; }
+    .qui-note { padding:0 20px; }
+    .qui-comune { font-size:32px; }
+  }
+
+  /* Texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 72px;
+    background: var(--wine-dark);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 0; gap: 8px; z-index: 100;
+    border-right: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .sidebar-logo {
+    font-size: 28px; margin-bottom: 24px; cursor: pointer;
+    filter: drop-shadow(0 2px 8px rgba(201,168,76,0.4));
+  }
+
+  .nav-btn {
+    width: 48px; height: 48px; border: none; background: transparent;
+    border-radius: 12px; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; transition: all 0.2s; color: rgba(245,239,224,0.5);
+    position: relative;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: rgba(201,168,76,0.15); color: var(--gold-light);
+  }
+  .nav-btn.active::before {
+    content: ''; position: absolute; left: -1px; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 24px; background: var(--gold); border-radius: 0 2px 2px 0;
+  }
+  /* Il tooltip era posizionato a left:60px, giusto per la barra verticale
+     del desktop; sul telefono finiva sopra le icone vicine — e su touch
+     l'hover resta appiccicato dopo il tocco. Su desktop lo teniamo,
+     ma alzato sopra tutto; sul telefono al suo posto ci sono le etichette. */
+  .nav-btn[title]:hover::after {
+    content: attr(title); position: absolute; left: 60px; z-index: 200;
+    background: var(--wine-dark); color: var(--cream); padding: 6px 10px;
+    border-radius: 6px; font-size: 13px; white-space: nowrap; font-family: 'Inter', system-ui, sans-serif;
+    border: 1px solid rgba(201,168,76,0.2); pointer-events: none;
+  }
+  .nav-lab { display: none; }
+  .nav-btn { color: rgba(245,239,224,0.72); }   /* era 0.5: troppo spento */
+  @media (hover: none) {
+    .nav-btn[title]:hover::after { content: none; }   /* niente tooltip su touch */
+  }
+  @media (max-width: 768px) {
+    .nav-btn[title]:hover::after { content: none; }
+    .nav-btn { width: auto; min-width: 0; flex: 1; height: 54px; font-size: 19px;
+      flex-direction: column; gap: 2px; border-radius: 10px; }
+    .nav-ico { line-height: 1; }
+    .nav-lab { display: block; font-family: 'Inter', system-ui, sans-serif; font-size: 9px;
+      letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+    .nav-btn.active::before { left: 50%; top: auto; bottom: -5px;
+      transform: translateX(-50%); width: 20px; height: 3px; border-radius: 2px 2px 0 0; }
+    .sidebar { height: 62px; padding: 0 6px; gap: 0; align-items: center; }
+  }
+
+  /* MAIN */
+  .main { margin-left: 72px; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* HEADER */
+  .header {
+    padding: 32px 48px 0;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .header-actions { display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; }
+  @media (max-width: 520px) {
+    /* i due bottoni uscivano di qualche pixel dal bordo destro */
+    .header-actions .btn { padding-left:14px; padding-right:14px; font-size:15px; }
+  }
+
+  .header-title {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--wine-dark);
+  }
+  .header-title em { font-style: italic; color: var(--wine-light); }
+
+  .header-sub {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--fog); margin-top: 8px; text-transform: uppercase;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex; gap: 8px; padding: 24px 48px 0; margin-top: 24px;
+    flex-wrap: wrap;            /* con piu' tipologie la barra sbordava sui telefoni */
+  }
+  .stats-bar .stat-pill { margin-left: 0 !important; }
+
+  .stat-pill {
+    background: var(--wine-dark); color: var(--cream);
+    padding: 10px 20px; border-radius: 100px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 11px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stat-pill .n {
+    font-size: 18px; font-family: 'Inter', system-ui, sans-serif; font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  /* SEARCH & FILTERS */
+  .controls {
+    padding: 20px 48px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    flex: 1; min-width: 200px; position: relative;
+  }
+  .search-input {
+    width: 100%; padding: 12px 16px 12px 44px;
+    background: white; border: 1.5px solid var(--cream-dark);
+    border-radius: 12px; font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px; color: var(--ink); transition: border-color 0.2s;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--wine-light); }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--fog); pointer-events: none; font-size: 16px;
+  }
+
+  .filter-select {
+    padding: 12px 16px; background: white;
+    border: 1.5px solid var(--cream-dark); border-radius: 12px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 15px;
+    color: var(--ink); cursor: pointer; outline: none;
+    transition: border-color 0.2s; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238B7B6E'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+    padding-right: 32px;
+  }
+  .filter-select:focus { border-color: var(--wine-light); }
+
+  .btn {
+    padding: 12px 22px; border: none; border-radius: 12px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 16px;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--wine); color: var(--cream);
+    box-shadow: 0 4px 16px rgba(107,30,30,0.3);
+  }
+  .btn-primary:hover { background: var(--wine-light); transform: translateY(-1px); }
+  .btn-gold {
+    background: var(--gold); color: var(--ink);
+    box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--wine);
+    border: 1.5px solid var(--wine);
+  }
+  .btn-outline:hover { background: var(--wine); color: var(--cream); }
+
+  /* WINE GRID */
+  .wine-grid {
+    padding: 8px 48px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .wine-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(61,13,13,0.08);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid rgba(232,223,200,0.6);
+    animation: cardIn 0.4s ease both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .wine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(61,13,13,0.16);
+  }
+
+  .card-photo {
+    height: 160px; background: var(--cream);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .card-photo-placeholder {
+    font-size: 48px; opacity: 0.3;
+  }
+
+  .card-tipo-badge {
+    position: absolute; top: 10px; left: 10px;
+    padding: 4px 10px; border-radius: 100px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 400;
+  }
+  .tipo-rosso { background: #6B1E1E; color: #F5EFE0; }
+  .tipo-bianco { background: #C9A84C; color: #1A0A0A; }
+  .tipo-rosato { background: #E8707A; color: white; }
+  .tipo-spumante { background: #6B8E6B; color: white; }
+  .tipo-passito { background: #8B4A1A; color: #F5EFE0; }
+  .tipo-altro { background: #6B6B8B; color: white; }
+
+  .fonte-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.6); color: white;
+    padding: 4px 8px; border-radius: 100px;
+    font-size: 11px; backdrop-filter: blur(4px);
+  }
+
+  .fav-btn {
+    position: absolute; bottom: 10px; right: 10px;
+    background: white; border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: transform 0.2s;
+  }
+  .fav-btn:hover { transform: scale(1.2); }
+
+  .card-body { padding: 16px; }
+
+  .card-nome {
+    font-size: 20px; font-weight: 600; color: var(--wine-dark);
+    line-height: 1.2; margin-bottom: 4px;
+  }
+  .card-produttore {
+    font-size: 14px; color: var(--fog); font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .card-meta {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .meta-tag {
+    background: var(--cream); color: var(--fog);
+    padding: 3px 8px; border-radius: 4px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 11px;
+  }
+
+  .card-stars {
+    margin-top: 10px; display: flex; gap: 2px;
+  }
+  .star { font-size: 14px; color: var(--cream-dark); }
+  .star.on { color: var(--gold); }
+
+  .card-ristorante {
+    margin-top: 8px; font-size: 13px; color: var(--fog);
+    font-style: italic; display: flex; align-items: center; gap: 4px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    padding: 80px 48px; text-align: center; grid-column: 1/-1;
+  }
+  .empty-state .icon { font-size: 64px; opacity: 0.3; margin-bottom: 16px; }
+  .empty-state h3 { font-size: 28px; font-weight: 300; color: var(--wine-dark); margin-bottom: 8px; }
+  .empty-state p { color: var(--fog); font-size: 18px; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(26,10,10,0.7);
+    z-index: 1000; display: flex; align-items: center; justify-content: center;
+    padding: 20px; backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--white); border-radius: 20px;
+    width: 100%; max-width: 640px; max-height: 90vh;
+    overflow-y: auto; position: relative;
+    box-shadow: 0 24px 80px rgba(61,13,13,0.4);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal-header {
+    padding: 28px 32px 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-title { font-size: 28px; font-weight: 300; color: var(--wine-dark); }
+  .modal-close {
+    width: 36px; height: 36px; border: none; background: var(--cream);
+    border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--fog);
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: var(--wine); color: white; }
+
+  .modal-body { padding: 24px 32px 32px; }
+
+  /* PHOTO UPLOAD */
+  .photo-zone {
+    border: 2px dashed var(--cream-dark);
+    border-radius: 16px; padding: 32px;
+    text-align: center; cursor: pointer;
+    transition: all 0.2s; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .photo-zone:hover, .photo-zone.drag-over {
+    border-color: var(--wine-light);
+    background: rgba(107,30,30,0.03);
+  }
+  .photo-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .photo-zone .icon { font-size: 40px; margin-bottom: 12px; }
+  .photo-zone p { color: var(--fog); font-size: 16px; }
+  .photo-zone strong { color: var(--wine); }
+
+  .photo-preview {
+    width: 100%; max-height: 220px; object-fit: contain;
+    border-radius: 12px; display: block; margin-bottom: 16px;
+  }
+
+  /* AI ANALYSIS RESULT */
+  .ai-result {
+    background: linear-gradient(135deg, rgba(107,30,30,0.06), rgba(201,168,76,0.06));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    position: relative;
+  }
+  .ai-result::before {
+    content: '✦ Analisi AI'; position: absolute; top: -10px; left: 16px;
+    background: var(--gold); color: var(--ink);
+    padding: 2px 10px; border-radius: 100px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.1em;
+  }
+  .ai-result-nome { font-size: 22px; font-weight: 600; color: var(--wine-dark); margin-bottom: 4px; }
+  .ai-result-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  /* FORM */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid.full { grid-template-columns: 1fr; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.span2 { grid-column: 1/-1; }
+
+  label {
+    font-family: 'Inter', system-ui, sans-serif; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--fog);
+  }
+
+  input, select, textarea {
+    padding: 10px 14px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 10px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 16px;
+    color: var(--ink); outline: none; transition: border-color 0.2s;
+    background: white;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--wine-light); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .star-rating { display: flex; gap: 6px; padding: 4px 0; }
+  .star-rating span {
+    font-size: 22px; cursor: pointer; color: var(--cream-dark);
+    transition: color 0.15s, transform 0.15s;
+  }
+  .star-rating span:hover, .star-rating span.sel { color: var(--gold); }
+  .star-rating span:hover { transform: scale(1.2); }
+
+  .modal-actions {
+    display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end;
+  }
+
+  /* LOADING */
+  .loading {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px; background: var(--cream); border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--cream-dark);
+    border-top-color: var(--wine);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+    background: var(--wine-dark); color: var(--cream);
+    padding: 14px 24px; border-radius: 12px;
+    font-size: 15px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 10px;
+    animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    border-left: 3px solid var(--gold);
+  }
+  @keyframes toastIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes toastOut { to { transform: translateX(100px); opacity: 0; } }
+
+  /* DETAIL VIEW */
+  .detail-header {
+    position: relative; height: 240px; overflow: hidden;
+    background: var(--cream); display: flex; align-items: center; justify-content: center;
+  }
+  .detail-header img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-header-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,10,10,0.8), transparent);
+  }
+  .detail-header-text {
+    position: absolute; bottom: 24px; left: 32px; right: 32px; color: white;
+  }
+  .detail-nome { font-size: 32px; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .detail-prod { font-size: 18px; font-style: italic; opacity: 0.85; }
+
+  /* SECTION TITLE */
+  .section-tabs {
+    display: flex; gap: 0; padding: 16px 48px 0; border-bottom: 1px solid var(--cream-dark);
+    margin-bottom: 0;
+  }
+  .tab {
+    padding: 12px 20px; font-family: 'Inter', system-ui, sans-serif; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--fog);
+    cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s;
+    margin-bottom: -1px;
+  }
+  .tab.active { color: var(--wine); border-color: var(--wine); }
+
+
+  /* CATALOG */
+  .cat-grid {
+    padding: 8px 48px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .cat-card {
+    background: white; border-radius: 14px; padding: 16px;
+    box-shadow: 0 2px 12px rgba(61,13,13,0.07);
+    border: 1px solid rgba(232,223,200,0.6);
+    cursor: pointer; transition: all 0.25s; position: relative;
+    animation: cardIn 0.3s ease both;
+  }
+  .cat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(61,13,13,0.13); }
+  .cat-card-header { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .denom-badge { padding: 3px 8px; border-radius: 100px; font-family: 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.1em; }
+  .denom-docg { background: #C9A84C; color: #3D0D0D; }
+  .denom-doc  { background: #E8DFC8; color: #6B4040; }
+  .denom-igt  { background: #D4E8D8; color: #2D5A35; }
+  .cat-nome { font-size: 17px; font-weight: 600; color: var(--wine-dark); line-height: 1.3; margin-bottom: 6px; }
+  .cat-regione { font-size: 13px; color: var(--fog); font-family: 'Inter', system-ui, sans-serif; margin-bottom: 4px; }
+  .cat-uvaggio { font-size: 13px; color: var(--fog); font-style: italic; margin-bottom: 10px; }
+  .btn-add-from-cat {
+    display: block; width: 100%; padding: 8px; border: none; border-radius: 8px;
+    background: var(--cream); color: var(--wine); font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px; cursor: pointer; transition: all 0.2s; margin-top: 8px;
+  }
+  .btn-add-from-cat:hover { background: var(--wine); color: var(--cream); }
+  .cat-controls { padding: 16px 48px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .cat-total { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; color: var(--fog); margin-left: auto; }
+  @media (max-width: 768px) {
+    .cat-grid { padding: 8px 20px 80px; grid-template-columns: 1fr 1fr; }
+    .cat-controls { padding: 12px 20px; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .main { margin-left: 0; padding-bottom: 80px; }
+    .sidebar {
+      bottom: auto; top: auto; left: 0; right: 0; bottom: 0; top: auto;
+      width: auto; height: 64px; flex-direction: row;
+      justify-content: space-around; padding: 0 16px;
+    }
+    .sidebar-logo { display: none; }
+    .header, .stats-bar, .controls, .wine-grid { padding-left: 20px; padding-right: 20px; }
+    .wine-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .field.span2 { grid-column: 1; }
+    .section-tabs { padding: 16px 20px 0; overflow-x: auto; }
+  }
+  @media (max-width: 480px) {
+    .wine-grid { grid-template-columns: 1fr; }
+  }
+  /* --- Leggibilita' ---------------------------------------------------
+     Il testo minuto usava lo stesso grigio del testo normale e non passava
+     il contrasto minimo. Qui il tono piu' scuro, e qualche px in piu'.     */
+  .field label { color: var(--fog-forte); font-size: 12px; }
+  .meta-tag { color: var(--fog-forte); font-size: 12px; }
+  .header-sub, #header-sub { color: var(--fog-forte); font-size: 12px; }
+  .cat-total, .gia-quando, .chiave-aiuto, .qui-eyebrow,
+  .card-luogo, .cat-regione { color: var(--fog-forte); }
+  .cat-uvaggio { color: var(--fog-forte); font-size: 13.5px; }
+  .card-produttore { color: var(--fog-forte); }
+  .qui-badge.vicino { color: var(--fog-forte); }
+  .qui-note { color: var(--fog-forte); }
+  /* il placeholder restava del grigio di sistema, spesso illeggibile */
+  input::placeholder, textarea::placeholder { color: var(--fog); opacity: 1; }
+
+  @media (max-width: 768px) {
+    /* otto voci: un filo piu' strette, e le etichette non devono andare a capo */
+    .nav-lab { font-size: 8.5px; }
+    .nav-btn { padding: 0 1px; }
+    /* le pill occupavano tre righe prima di far vedere un solo vino:
+       una riga sola che scorre di lato, e si recupera mezzo schermo */
+    .stats-bar { flex-wrap: nowrap; overflow-x: auto; padding-top: 14px; margin-top: 12px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .stats-bar::-webkit-scrollbar { display: none; }
+    .stats-bar .stat-pill { flex: 0 0 auto; padding: 8px 14px; }
+    .stat-pill .n { font-size: 16px; }
+    .header { padding-top: 22px; }
+    .header-title { font-size: 34px; line-height: 1.05; }
+    /* la foto dell'etichetta era alta mezzo schermo */
+    .card-photo { height: 160px; }
+  }
+
+  /* --- Tipografia -----------------------------------------------------
+     Cormorant Garamond ha aste sottilissime: anche a 16:1 di contrasto
+     il testo sembrava sbiadito. Ora Inter per leggere, Lora per i titoli. */
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif;
+         -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+  .header-title, .modal-title, .card-nome, .cat-nome, .qui-comune,
+  .chiave-box h2, .empty-state h3, .ai-result-nome {
+    font-family: 'Lora', Georgia, serif; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .header-title { font-weight: 600; }
+  .header-title em { font-weight: 500; }
+  .stat-pill .n { font-family: 'Lora', Georgia, serif; font-weight: 600; }
+  /* corpo del testo: un filo piu' pieno, Inter a 400 su crema e' un po' esile */
+  body, input, textarea, select, button { font-weight: 450; }
+  .card-nome { font-size: 18px; line-height: 1.3; }
+  .cat-nome { font-size: 16px; }
+  .field label { font-weight: 600; letter-spacing: 0.06em; }
+  .meta-tag, .qui-badge, .gia-quando, .qui-eyebrow, .card-luogo,
+  .cat-regione, .chiave-aiuto, .header-sub, #header-sub, .cat-total {
+    font-weight: 500;
+  }
+  /* il testo nero di base: portato al massimo contrasto sul fondo panna */
+  .card-nome, .cat-nome, .modal-title, .qui-comune { color: #2B0A0A; }
+
+  .piede { text-align:center; padding:26px 20px 96px; }
+  .piede-link { background:none; border:none; cursor:pointer;
+    font-family:'Inter',system-ui,sans-serif; font-size:13px; font-weight:500;
+    color:var(--fog); letter-spacing:0.02em; padding:8px 14px; border-radius:20px; }
+  .piede-link:hover { background:var(--cream-dark); color:var(--fog-forte); }
+
+  /* --- Filtri della cantina --- */
+  .filtri-cantina { display:flex; gap:8px; padding:18px 48px 0; flex-wrap:wrap; }
+  .chip { border:1px solid var(--cream-dark); background:var(--white); color:var(--fog-forte);
+    font-family:'Inter',system-ui,sans-serif; font-size:13px; font-weight:500;
+    padding:8px 14px; border-radius:100px; cursor:pointer; transition:all .18s; }
+  .chip:hover { border-color:var(--gold); }
+  .chip.attivo { background:var(--wine-dark); border-color:var(--wine-dark); color:var(--cream); }
+
+  /* --- Fotocamera al centro della barra: e' l'azione principale --- */
+  .nav-foto { border:none; cursor:pointer; background:var(--gold);
+    color:var(--wine-dark); width:56px; height:56px; border-radius:50%;
+    font-size:24px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 16px rgba(61,13,13,0.35); transition:transform .15s; flex:0 0 auto; }
+  .nav-foto:active { transform:scale(0.93); }
+
+  @media (max-width: 768px) {
+    .filtri-cantina { padding:14px 20px 0; }
+    .sidebar { align-items:center; }
+    /* il bottone sporge sopra la barra, come si aspetta il pollice */
+    .nav-foto { width:54px; height:54px; margin-top:-22px;
+      border:3px solid var(--wine-dark); }
+  }
+  @media (min-width: 769px) {
+    .nav-foto { margin:10px 0; width:48px; height:48px; font-size:20px; }
+  }
+
+  /* --- Avviso "gia' bevuto" dentro la schermata della foto --- */
+  .gia-avviso { margin-top:14px; border-radius:12px; padding:14px 16px; font-size:15px; }
+  .gia-avviso.attesa { background:var(--cream); color:var(--fog); font-style:italic; }
+  .gia-avviso.nuovo { background:var(--cream); color:var(--fog-forte); }
+  .gia-avviso.si { background:#F3E3C6; border:1px solid var(--gold); color:var(--wine-dark); }
+  .gia-titolo { font-family:'Lora',Georgia,serif; font-weight:600; font-size:17px; margin-bottom:6px; }
+  .gia-riga { font-size:14px; color:var(--fog-forte); line-height:1.5; }
+
+  .badge-off { background:var(--fog-forte); }
+
+  /* --- Ingressi dall'album --- */
+  .album-azioni { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .album-btn { position:relative; overflow:hidden; cursor:pointer; flex:1;
+    min-width:150px; text-align:center; font-size:15px; }
+  .album-btn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .album-stato { margin-top:12px; padding:12px 14px; border-radius:10px;
+    background:var(--cream); color:var(--fog-forte); font-size:14px; line-height:1.5; }
+  .album-stato.fine { background:#F3E3C6; color:var(--wine-dark); }
+
 </style>
 </head>
 <body>
-<div class="app" id="app">
-  <div class="screen active" id="screen-collection">
-    <div class="topbar">
-      <button class="topbar-btn"><span class="ms">menu</span></button>
-      <span class="topbar-title">The Digital Cellar</span>
-      <button class="topbar-btn"><span class="ms">search</span></button>
+<div id="badge-coda" class="badge-coda" style="display:none" onclick="sincronizzaCoda()"></div>
+<div id="badge-offline" class="badge-coda badge-off" style="display:none">📴 Offline — dalla copia sul telefono</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo" onclick="setTab('cantina')">🍷</div>
+  <button class="nav-btn active" id="tab-cantina" onclick="setTab('cantina')" title="La mia cantina"><span class="nav-ico">🏛</span><span class="nav-lab">Cantina</span></button>
+  <button class="nav-btn" id="tab-qui" onclick="setTab('qui')" title="Cosa si beve qui"><span class="nav-ico">📍</span><span class="nav-lab">Qui</span></button>
+  <button class="nav-foto" id="btn-foto-centrale" onclick="openModal('foto')" title="Fotografa un'etichetta" aria-label="Fotografa un'etichetta">📷</button>
+  <button class="nav-btn" id="tab-gia" onclick="setTab('gia')" title="L'ho già bevuto?"><span class="nav-ico">🔎</span><span class="nav-lab">Cerca</span></button>
+  <button class="nav-btn" id="tab-catalogo" onclick="setTab('catalogo')" title="Catalogo Nazionale"><span class="nav-ico">📚</span><span class="nav-lab">Catalogo</span></button>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="header">
+    <div>
+      <h1 class="header-title">Eno<br><em>Ricordo</em></h1>
+      <p class="header-sub" id="header-sub">Caricamento...</p>
     </div>
-    <div class="scrollable">
-      <div style="padding: 20px 20px 0;">
-        <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary); display: block; margin-bottom: 8px;">Archivio Personale</span>
-        <h2 class="serif" style="font-size: 42px; color: var(--primary); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 16px;">Selezioni <br><em style="font-weight: 400;">Curate</em></h2>
-      </div>
-      <div class="filter-row">
-        <span class="tag tag-active" onclick="filterWines('all', this)">Tutti</span>
-        <span class="tag tag-inactive" onclick="filterWines('rosso', this)">Rosso</span>
-        <span class="tag tag-inactive" onclick="filterWines('bianco', this)">Bianco</span>
-        <span class="tag tag-inactive" onclick="filterWines('spumante', this)">Spumante</span>
-      </div>
-      <div class="wine-grid" id="wine-grid"></div>
-      <div id="empty-collection" class="empty-state" style="display:none;">
-        <span class="ms" style="font-size:48px;opacity:0.3;display:block;margin-bottom:16px;">wine_bar</span>
-        <p class="serif" style="font-size: 18px; color: var(--primary); margin-bottom: 6px;">Cantina vuota</p>
-        <p style="font-size: 12px;">Aggiungi il tuo primo vino con il pulsante +</p>
-      </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openModal('nuovo')">+ Aggiungi a mano</button>
     </div>
-    <div class="fab">
-      <button onclick="openAddModal()"><span class="ms" style="font-size:26px;">add</span></button>
-    </div>
-    <nav class="bottomnav">
-      <button class="nav-item active" onclick="navigate('collection')"><span class="ms ms-filled">inventory_2</span>Collezione</button>
-      <button class="nav-item" onclick="navigate('scan')"><span class="ms">center_focus_strong</span>Scansiona</button>
-      <button class="nav-item" onclick="navigate('profile')"><span class="ms">person</span>Profilo</button>
-    </nav>
   </div>
 
-  <div class="screen" id="screen-detail">
-    <div class="topbar">
-      <button class="topbar-btn" onclick="navigate('collection')"><span class="ms">arrow_back</span></button>
-      <span class="topbar-title">The Digital Cellar</span>
-      <div style="display:flex;gap:12px;">
-        <button class="topbar-btn" onclick="shareWine()"><span class="ms">share</span></button>
-        <button class="topbar-btn" onclick="editCurrentWine()"><span class="ms">edit</span></button>
-      </div>
+  <div class="stats-bar" id="stats-bar"></div>
+
+  <div class="filtri-cantina" id="filtri-cantina">
+    <button class="chip attivo" data-filtro="tutti" onclick="filtraCantina('tutti')">Tutti</button>
+    <button class="chip" data-filtro="preferiti" onclick="filtraCantina('preferiti')">❤️ Preferiti</button>
+    <button class="chip" data-filtro="ristorante" onclick="filtraCantina('ristorante')">🍽 Fuori casa</button>
+    <button class="chip" data-filtro="cantina" onclick="filtraCantina('cantina')">🍾 In casa</button>
+  </div>
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="search" placeholder="Cerca vino, produttore, regione..." oninput="debounceSearch()">
     </div>
-    <div class="scrollable" id="detail-content"></div>
-    <nav class="bottomnav">
-      <button class="nav-item" onclick="navigate('collection')"><span class="ms">inventory_2</span>Collezione</button>
-      <button class="nav-item" onclick="navigate('scan')"><span class="ms">center_focus_strong</span>Scansiona</button>
-      <button class="nav-item" onclick="navigate('profile')"><span class="ms">person</span>Profilo</button>
-    </nav>
+    <select class="filter-select" id="filter-tipo" onchange="loadWines()">
+      <option value="">Tutte le tipologie</option>
+      <option value="Rosso">🔴 Rosso</option>
+      <option value="Bianco">🟡 Bianco</option>
+      <option value="Rosato">🩷 Rosato</option>
+      <option value="Spumante">🫧 Spumante</option>
+      <option value="Passito">🍯 Passito</option>
+    </select>
   </div>
 
-  <div class="screen scan-screen" id="screen-scan">
-    <div class="scan-topbar">
-      <button class="scan-topbar-btn" onclick="navigate('collection')"><span class="ms" style="color:#fcf9f3;">close</span></button>
-      <span class="scan-topbar-title">The Digital Cellar</span>
-      <button class="scan-topbar-btn"><span class="ms" style="color:#fcf9f3;">flash_on</span></button>
+  
+<!-- CATALOG SECTION -->
+<div id="gia-section" style="display:none">
+  <div class="gia-head">
+    <div class="search-wrap" style="flex:1;min-width:200px">
+      <span class="search-icon">🔎</span>
+      <input class="search-input" type="text" id="gia-search" autocomplete="off"
+        placeholder="Barolo, Château… scrivi cosa ti hanno proposto" oninput="debounceGia()">
     </div>
-    <div class="scan-viewport">
-      <div class="scan-hint">
-        <span class="scan-hint-sub">Sommelier AI</span>
-        <h2 class="scan-hint-title">Allinea l'etichetta</h2>
-      </div>
-      <div class="scan-frame">
-        <div class="corner c-tl"></div><div class="corner c-tr"></div>
-        <div class="corner c-bl"></div><div class="corner c-br"></div>
-        <div class="scan-line"></div>
-      </div>
-      <p class="scan-status">Riconoscimento attivo</p>
-    </div>
-    <div class="scan-actions">
-      <div class="scan-btns">
-        <button class="scan-side-btn" onclick="openAddModal()">
-          <div class="scan-side-icon"><span class="ms" style="color:#fcf9f3;">photo_library</span></div>Galleria
-        </button>
-        <button class="scan-capture" onclick="simulateScan()">
-          <div class="scan-capture-inner"><span class="ms ms-filled" style="color:var(--primary);font-size:28px;">photo_camera</span></div>
-        </button>
-        <button class="scan-side-btn">
-          <div class="scan-side-icon"><span class="ms" style="color:#fcf9f3;">question_mark</span></div>Guida
-        </button>
-      </div>
-      <button class="scan-manual" onclick="openAddModal()">Inserimento Manuale</button>
-    </div>
-    <nav class="bottomnav scan-bottomnav">
-      <button class="nav-item" onclick="navigate('collection')"><span class="ms">inventory_2</span>Collezione</button>
-      <button class="nav-item active"><span class="ms ms-filled">center_focus_strong</span>Scansiona</button>
-      <button class="nav-item" onclick="navigate('profile')"><span class="ms">person</span>Profilo</button>
-    </nav>
   </div>
-
-  <div class="screen" id="screen-profile">
-    <div class="topbar">
-      <button class="topbar-btn"><span class="ms">menu</span></button>
-      <span class="topbar-title">The Digital Cellar</span>
-      <button class="topbar-btn"><span class="ms">search</span></button>
-    </div>
-    <div class="scrollable">
-      <div class="profile-hero">
-        <div class="profile-avatar" style="position:relative;">
-          <div style="width:80px;height:112px;background:var(--bg4);display:flex;align-items:center;justify-content:center;">
-            <span class="ms" style="font-size:48px;color:var(--outline);">person</span>
-          </div>
-          <div style="position:absolute;bottom:-10px;right:-10px;background:var(--primary);padding:5px;display:flex;">
-            <span class="ms ms-filled" style="color:#fff;font-size:16px;">verified</span>
-          </div>
-        </div>
-        <div style="padding-top:8px;">
-          <span class="profile-since">Sommelier dal 2020</span>
-          <div class="profile-name">La Mia Cantina</div>
-          <p class="profile-bio">"Ogni bottiglia racconta una storia. Quella del territorio, dell'annata, del produttore."</p>
-        </div>
-      </div>
-      <div class="stats-row">
-        <div class="stat-cell"><span class="stat-label">Bottiglie</span><span class="stat-value serif" id="stat-bottles">0</span></div>
-        <div class="stat-cell"><span class="stat-label">Tipi</span><span class="stat-value serif" id="stat-regions">0</span></div>
-        <div class="stat-cell"><span class="stat-label">Voto medio</span><span class="stat-value serif" id="stat-avg">—</span></div>
-      </div>
-      <div class="section-header"><span class="section-header-title serif">Varietà preferite</span></div>
-      <div id="variety-list" class="variety-list"></div>
-      <div class="settings-list">
-        <div class="section-header" style="padding-top:28px;"><span class="section-header-title serif">Impostazioni</span></div>
-        <button class="settings-btn"><div class="settings-btn-left"><span class="ms" style="color:var(--secondary);">settings</span>Impostazioni cantina</div><span class="ms" style="color:var(--outline);">chevron_right</span></button>
-        <button class="settings-btn"><div class="settings-btn-left"><span class="ms" style="color:var(--secondary);">notifications</span>Notifiche degustazione</div><span class="ms" style="color:var(--outline);">chevron_right</span></button>
-        <button class="settings-btn" onclick="clearAll()"><div class="settings-btn-left"><span class="ms" style="color:var(--error);">delete_forever</span><span style="color:var(--error);">Svuota cantina</span></div><span class="ms" style="color:var(--outline);">chevron_right</span></button>
-      </div>
-    </div>
-    <nav class="bottomnav">
-      <button class="nav-item" onclick="navigate('collection')"><span class="ms">inventory_2</span>Collezione</button>
-      <button class="nav-item" onclick="navigate('scan')"><span class="ms">center_focus_strong</span>Scansiona</button>
-      <button class="nav-item active"><span class="ms ms-filled">person</span>Profilo</button>
-    </nav>
+  <div class="gia-esito" id="gia-esito"></div>
+  <div class="cat-grid" id="gia-grid">
+    <div class="empty-state"><div class="icon">🔎</div><h3>L'ho già bevuto?</h3>
+      <p>Scrivi il nome dalla carta dei vini: se l'hai già assaggiato ti dico dove, quando e che voto gli avevi dato.</p></div>
   </div>
 </div>
 
-<div class="modal" id="add-modal" onclick="closeModalOutside(event)">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="modal-title serif" id="modal-title">Aggiungi vino</div>
-    <p class="modal-sub" id="modal-sub">Inserisci i dati del vino manualmente</p>
-    <div class="modal-form">
-      <input type="hidden" id="edit-id" value="">
-      <label>Nome vino *</label>
-      <input type="text" id="f-name" placeholder="es. Barolo Cannubi 2018">
-      <label>Produttore / Cantina</label>
-      <input type="text" id="f-producer" placeholder="es. Giacomo Conterno">
-      <label>Regione / Zona</label>
-      <input type="text" id="f-region" placeholder="es. Langhe, Piemonte">
-      <label>Annata</label>
-      <input type="number" id="f-vintage" placeholder="es. 2019" min="1900" max="2030">
-      <label>Tipo</label>
-      <select id="f-type">
-        <option value="rosso">Rosso</option>
-        <option value="bianco">Bianco</option>
-        <option value="spumante">Spumante</option>
-        <option value="rosato">Rosato</option>
-      </select>
-      <label>Voto personale (1-100)</label>
-      <input type="number" id="f-rating" placeholder="es. 92" min="1" max="100">
-      <label>Note di degustazione</label>
-      <textarea id="f-notes" placeholder="Aromi, sapore, struttura, abbinamenti..."></textarea>
-      <button class="modal-submit" onclick="saveWine()" id="modal-save-btn">Aggiungi alla cantina</button>
+
+<div class="modal-overlay" id="modal-accesso" style="display:none"
+  onclick="if(event.target===this)closeModal('accesso')">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <h2 class="modal-title">🔑 Il tuo accesso</h2>
+      <button class="modal-close" onclick="closeModal('accesso')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--fog);font-size:16px;line-height:1.6;margin-bottom:16px">
+        Questo è il link che apre EnoRicordo. Vale come una chiave:
+        chi ce l'ha entra, quindi non passarlo in giro.</p>
+      <div id="accesso-link" class="accesso-link"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="copiaLink()">
+        📋 Copia il link</button>
+      <div class="chiave-aiuto" style="text-align:left;margin-top:16px">
+        Salvalo dove lo ritrovi tra sei mesi: nelle note del telefono,
+        nel gestore delle password, o mandandotelo per email.<br><br>
+        L'icona sulla Home porta già la chiave dentro di sé: anche se il telefono
+        cancellasse la memoria del sito, riaprendo l'icona rientri lo stesso.
+      </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div id="qui-section" style="display:none">
+  <div class="qui-head" id="qui-head">
+    <div class="qui-place">
+      <div class="qui-eyebrow">SEI QUI</div>
+      <h2 class="qui-comune" id="qui-comune">—</h2>
+      <div class="qui-prov" id="qui-prov"></div>
+    </div>
+    <button class="btn btn-outline" onclick="loadQui(true)" id="qui-refresh">↻ Aggiorna</button>
+  </div>
+  <div class="qui-note" id="qui-note"></div>
+  <div class="cat-grid" id="qui-grid">
+    <div class="empty-state"><div class="icon">📍</div><h3>Individuo dove sei…</h3>
+      <p>Concedi l'accesso alla posizione per vedere cosa si beve qui.</p></div>
+  </div>
+</div>
+
+<div id="catalog-section" style="display:none">
+  <div class="cat-controls">
+    <div class="search-wrap" style="min-width:180px">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="cat-search" placeholder="Cerca denominazione..." oninput="debounceSearchCat()">
+    </div>
+    <select class="filter-select" id="cat-filter-denom" onchange="loadCatalogo()">
+      <option value="">DOCG + DOC</option>
+      <option value="DOCG">⭐ DOCG</option>
+      <option value="DOC">DOC</option>
+    </select>
+    <select class="filter-select" id="cat-filter-regione" onchange="loadCatalogo()">
+      <option value="">Tutte le regioni</option>
+      <option>Piemonte</option><option>Toscana</option><option>Veneto</option>
+      <option>Lombardia</option><option>Puglia</option><option>Sicilia</option>
+      <option>Campania</option><option>Sardegna</option><option>Lazio</option>
+      <option>Friuli Venezia Giulia</option><option>Emilia-Romagna</option>
+      <option>Marche</option><option>Umbria</option><option>Abruzzo</option>
+      <option>Trentino-Alto Adige</option><option>Liguria</option>
+      <option>Calabria</option><option>Basilicata</option>
+      <option>Molise</option><option>Valle d'Aosta</option>
+    </select>
+    <span class="cat-total" id="cat-total"></span>
+  </div>
+  <div class="cat-grid" id="cat-grid">
+    <div class="empty-state"><div class="icon">📚</div><h3>Caricamento...</h3></div>
+  </div>
+</div>
+
+<div class="wine-grid" id="wine-grid">
+    <div class="empty-state">
+      <div class="icon">🍾</div>
+      <h3>Caricamento...</h3>
+    </div>
+  </div>
+<div class="piede">
+  <button class="piede-link" onclick="mostraAccesso()">🔑 Il tuo accesso</button>
+</div>
+</main>
+
+<!-- MODAL AGGIUNGI/MODIFICA -->
+<div class="modal-overlay" id="modal-nuovo" style="display:none" onclick="if(event.target===this)closeModal('nuovo')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-nuovo-title">Nuovo Vino</h2>
+      <button class="modal-close" onclick="closeModal('nuovo')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-id">
+      <div class="form-grid">
+        <div class="field span2">
+          <label>Nome del vino *</label>
+          <input type="text" id="f-nome" placeholder="es. Barolo Vigna Rionda">
+        </div>
+        <div class="field">
+          <label>Produttore / Cantina</label>
+          <input type="text" id="f-produttore" placeholder="es. Bruno Giacosa">
+        </div>
+        <div class="field">
+          <label>Annata</label>
+          <input type="number" id="f-annata" placeholder="es. 2018" min="1900" max="2030">
+        </div>
+        <div class="field">
+          <label>Tipologia</label>
+          <select id="f-tipologia">
+            <option value="Rosso">🔴 Rosso</option>
+            <option value="Bianco">🟡 Bianco</option>
+            <option value="Rosato">🩷 Rosato</option>
+            <option value="Spumante">🫧 Spumante</option>
+            <option value="Passito">🍯 Passito</option>
+            <option value="Altro">Altro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Regione</label>
+          <input type="text" id="f-regione" placeholder="es. Piemonte">
+        </div>
+        <div class="field">
+          <label>Paese</label>
+          <input type="text" id="f-paese" placeholder="Italia" value="Italia">
+        </div>
+        <div class="field">
+          <label>Uvaggio / Vitigno</label>
+          <input type="text" id="f-uvaggio" placeholder="es. Nebbiolo">
+        </div>
+        <div class="field">
+          <label>Gradazione (%)</label>
+          <input type="number" id="f-gradi" placeholder="es. 13.5" step="0.5" min="0" max="25">
+        </div>
+        <div class="field">
+          <label>Quantità in cantina</label>
+          <input type="number" id="f-quantita" placeholder="1" min="0" max="9999" value="1">
+        </div>
+        <div class="field">
+          <label>Prezzo (€)</label>
+          <input type="number" id="f-prezzo" placeholder="es. 25.00" step="0.5">
+        </div>
+        <div class="field">
+          <label>Posizione in cantina</label>
+          <input type="text" id="f-posizione" placeholder="es. Scaffale A, fila 2">
+        </div>
+        <div class="field">
+          <label>Ristorante / enoteca</label>
+          <input type="text" id="f-ristorante" placeholder="Dove l'hai bevuto">
+        </div>
+        <div class="field">
+          <label>Città <button type="button" class="mini-gps" onclick="compilaDaGps()"
+            id="btn-gps">📍 usa la posizione</button></label>
+          <input type="text" id="f-citta" placeholder="es. Reims">
+        </div>
+        <div class="field">
+          <label>Data</label>
+          <input type="date" id="f-data">
+        </div>
+        <div class="field span2">
+          <label>Note di degustazione
+            <button type="button" class="mini-gps" id="btn-voce"
+              onclick="dettaNote()">🎤 detta</button></label>
+          <textarea id="f-note" placeholder="Profumi, sapori, impressioni... o premi 🎤 e parla"></textarea>
+        </div>
+        <div class="field span2">
+          <label>Il tuo punteggio</label>
+          <div class="star-rating" id="star-rating">
+            <span onclick="setStars(1)">★</span>
+            <span onclick="setStars(2)">★</span>
+            <span onclick="setStars(3)">★</span>
+            <span onclick="setStars(4)">★</span>
+            <span onclick="setStars(5)">★</span>
+          </div>
+        </div>
+        <input type="hidden" id="f-punteggio" value="0">
+        <input type="hidden" id="f-foto-url">
+        <input type="hidden" id="f-fonte" value="manuale">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('nuovo')">Annulla</button>
+        <button class="btn btn-primary" onclick="saveVino()">💾 Salva Vino</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FOTO AI -->
+<div class="modal-overlay" id="modal-foto" style="display:none" onclick="if(event.target===this)closeModal('foto')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">📸 Vino dal Ristorante</h2>
+      <button class="modal-close" onclick="closeModal('foto')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--fog);margin-bottom:20px;font-size:17px">Scatta o carica una foto dell'etichetta — l'AI riconosce il vino automaticamente.</p>
+
+      <div class="photo-zone" id="photo-zone">
+        <input type="file" id="foto-input" accept="image/*" capture="environment" onchange="handlePhoto(event)">
+        <div class="icon">📷</div>
+        <p><strong>Scatta una foto</strong> o carica dall'album</p>
+        <p style="font-size:14px;margin-top:4px">JPG, PNG, WEBP fino a 10MB</p>
+      </div>
+
+      <img id="foto-preview" class="photo-preview" style="display:none">
+
+      <div id="ai-loading" style="display:none">
+        <div class="loading">
+          <div class="spinner"></div>
+          <span>Analisi AI in corso... riconoscimento etichetta</span>
+        </div>
+      </div>
+
+      <div class="album-azioni" id="album-azioni">
+        <label class="btn btn-outline album-btn">
+          🖼 Scegli dall'album
+          <input type="file" accept="image/*" onchange="handlePhoto(event)">
+        </label>
+        <label class="btn btn-outline album-btn">
+          📚 Importa più foto
+          <input type="file" accept="image/*" multiple onchange="importaAlbum(event)">
+        </label>
+      </div>
+      <div id="album-avanzamento"></div>
+
+      <div id="ai-result" style="display:none"></div>
+
+      <div id="ristorante-field" style="display:none">
+        <div class="field" style="margin-bottom:16px">
+          <label>Ristorante dove l'hai bevuto</label>
+          <input type="text" id="f-ristorante-foto" placeholder="Nome del ristorante (opzionale)">
+        </div>
+        <div class="field" style="margin-bottom:16px">
+          <label>Il tuo punteggio</label>
+          <div class="star-rating" id="star-rating-foto">
+            <span onclick="setStarsFoto(1)">★</span>
+            <span onclick="setStarsFoto(2)">★</span>
+            <span onclick="setStarsFoto(3)">★</span>
+            <span onclick="setStarsFoto(4)">★</span>
+            <span onclick="setStarsFoto(5)">★</span>
+          </div>
+        </div>
+        <input type="hidden" id="f-punteggio-foto" value="0">
+      </div>
+
+      <div class="modal-actions" id="foto-actions" style="display:none">
+        <button class="btn btn-outline" onclick="closeModal('foto')">Annulla</button>
+        <button class="btn btn-primary" onclick="saveFromPhoto()">✦ Aggiungi alla Cantina</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETTAGLIO -->
+<div class="modal-overlay" id="modal-dettaglio" style="display:none" onclick="if(event.target===this)closeModal('dettaglio')">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" style="position:absolute;top:16px;right:16px;z-index:10" onclick="closeModal('dettaglio')">✕</button>
+    <div id="dettaglio-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" style="display:none"></div>
 
 <script>
-let wines = JSON.parse(localStorage.getItem('digitalCellar') || '[]');
-let currentFilter = 'all';
-let currentWineId = null;
-let editMode = false;
+// Config - sostituisci con il tuo worker URL
+const API = 'https://cantina-ai.aziendamalbosca.workers.dev';
 
-function getWineColor(id) {
-  const colors = ['#8b1a1a','#1a4a8b','#1a7a4a','#6b1a6b','#8b5a1a','#2a5a5a'];
-  let h = 0; for(let c of id) h = ((h<<5)-h)+c.charCodeAt(0);
-  return colors[Math.abs(h) % colors.length];
+let currentTab = 'cantina';
+let currentWines = [];
+let currentCatalogWines = [];
+let aiData = null;
+let fotoUrl = null;
+let searchTimeout = null;
+
+// ---- INIT ----
+async function init() {
+  await loadStats();
+  await loadWines();
 }
 
-function renderWineCard(wine) {
-  const col = getWineColor(wine.id);
-  return `<div class="wine-card" onclick="openDetail('${wine.id}')">
-    <div class="wine-card-img">
-      <div style="width:100%;height:100%;background:${col};display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;">
-        <span class="ms ms-filled" style="font-size:80px;color:rgba(255,255,255,0.15);">wine_bar</span>
+// ---- IL TUO ACCESSO ----
+function linkAccesso() {
+  return location.origin + '/?k=' + encodeURIComponent(CHIAVE || '');
+}
+
+function mostraAccesso() {
+  document.getElementById('accesso-link').textContent = linkAccesso();
+  document.getElementById('modal-accesso').style.display = 'flex';
+}
+
+async function copiaLink() {
+  const t = linkAccesso();
+  try {
+    await navigator.clipboard.writeText(t);
+    showToast('\u{1F4CB} Link copiato');
+  } catch {
+    // su iOS senza permesso appunti: selezione manuale
+    const el = document.getElementById('accesso-link');
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    showToast('Tieni premuto sul link e scegli Copia');
+  }
+}
+
+// ---- NOTE A VOCE ----
+// Scrivere le note e' un compito, parlare no: dieci secondi in macchina bastano.
+let riconoscitore = null;
+
+function dettaNote() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const b = document.getElementById('btn-voce');
+  const ta = document.getElementById('f-note');
+  if (!SR) { showToast('La dettatura non e\u2019 supportata da questo browser'); return; }
+
+  if (riconoscitore) { riconoscitore.stop(); return; }   // secondo tocco: ferma
+
+  riconoscitore = new SR();
+  riconoscitore.lang = 'it-IT';
+  riconoscitore.continuous = true;
+  riconoscitore.interimResults = true;
+  const partenza = ta.value ? ta.value.trim() + ' ' : '';
+
+  riconoscitore.onstart = () => { b.textContent = '\u23F9 ascolto\u2026'; b.style.background = 'var(--wine)'; b.style.color = 'var(--cream)'; };
+  riconoscitore.onresult = e => {
+    let testo = '';
+    for (let i = 0; i < e.results.length; i++) testo += e.results[i][0].transcript;
+    ta.value = partenza + testo.trim();
+  };
+  riconoscitore.onerror = e => {
+    showToast(e.error === 'not-allowed' ? 'Microfono negato' : 'Dettatura interrotta');
+  };
+  riconoscitore.onend = () => {
+    riconoscitore = null;
+    b.textContent = '\u{1F3A4} detta';
+    b.style.background = ''; b.style.color = '';
+  };
+  try { riconoscitore.start(); } catch { riconoscitore = null; }
+}
+
+function mostraAvvisoOffline() {
+  const b = document.getElementById('badge-offline');
+  if (b) b.style.display = 'flex';
+}
+function nascondiAvvisoOffline() {
+  const b = document.getElementById('badge-offline');
+  if (b) b.style.display = 'none';
+}
+window.addEventListener('online', nascondiAvvisoOffline);
+
+// ---- IMPORTA PIU' FOTO DALL'ALBUM ----
+// Al ritorno da un viaggio: venti etichette fotografate con la fotocamera
+// normale entrano in un colpo. Ognuna porta la sua data e, se c'e', il luogo.
+async function importaAlbum(ev) {
+  const files = [...(ev.target.files || [])];
+  ev.target.value = '';
+  if (!files.length) return;
+  const box = document.getElementById('album-avanzamento');
+  let fatte = 0, inCoda = 0, errori = 0;
+
+  for (const [i, file] of files.entries()) {
+    box.innerHTML = `<div class="album-stato">Invio ${i + 1} di ${files.length}\u2026</div>`;
+    try {
+      const ex = await leggiExif(file);
+      const ridotta = await riduciImmagine(file, 1280, 0.82);
+
+      if (!navigator.onLine) {
+        await Coda.aggiungi({ blob: ridotta, lat: ex.lat ?? null, lon: ex.lon ?? null,
+          payload: { fonte: 'ristorante', quantita: 0,
+                     data_degustazione: ex.data || null } });
+        inCoda++;
+        continue;
+      }
+
+      const fd = new FormData();
+      fd.append('foto', ridotta, 'etichetta.jpg');
+      if (ex.lat != null) fd.append('lat', ex.lat);
+      if (ex.lon != null) fd.append('lon', ex.lon);
+      fd.append('fonte', 'ristorante');
+      const r = await fetch(API + '/api/cattura', { method: 'POST', body: fd,
+        headers: CHIAVE ? { 'Authorization': 'Bearer ' + CHIAVE } : {} });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const d = await r.json();
+      if (ex.data) {
+        await apiFetch('/api/vini/' + d.id, { method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data_degustazione: ex.data, quantita: 0 }) });
+      }
+      fatte++;
+    } catch (e) {
+      console.warn('foto non inviata', e);
+      try {
+        const ridotta = await riduciImmagine(file, 1280, 0.82);
+        await Coda.aggiungi({ blob: ridotta, payload: { fonte: 'ristorante', quantita: 0 } });
+        inCoda++;
+      } catch { errori++; }
+    }
+  }
+
+  await aggiornaBadgeCoda();
+  const parti = [];
+  if (fatte) parti.push(`${fatte} in riconoscimento`);
+  if (inCoda) parti.push(`${inCoda} in coda`);
+  if (errori) parti.push(`${errori} non riuscite`);
+  box.innerHTML = `<div class="album-stato fine">\u2713 ${parti.join(', ')}.
+    Le etichette vengono lette una a una: le trovi in Cantina.</div>`;
+  showToast(`\u2713 ${files.length} foto acquisite`);
+  await loadStats(); await loadWines();
+}
+
+// ---- EXIF: dove e quando e' stata scattata ----
+// Una foto presa dall'album porta con se' coordinate e data. Vanno lette
+// PRIMA di ridimensionare: il ridisegno su canvas cancella tutti i metadati.
+
+async function leggiExif(file) {
+  try {
+    const buf = await file.slice(0, 256 * 1024).arrayBuffer();
+    const d = new DataView(buf);
+    if (d.getUint16(0) !== 0xFFD8) return {};              // non e' un JPEG
+
+    // cerca il segmento APP1 (Exif)
+    let off = 2, trovato = -1;
+    while (off < d.byteLength - 4) {
+      if (d.getUint16(off) === 0xFFE1) { trovato = off + 4; break; }
+      if ((d.getUint16(off) & 0xFF00) !== 0xFF00) break;
+      off += 2 + d.getUint16(off + 2);
+    }
+    if (trovato < 0) return {};
+    if (d.getUint32(trovato) !== 0x45786966) return {};    // "Exif"
+    const tiff = trovato + 6;
+    const le = d.getUint16(tiff) === 0x4949;               // little endian?
+    const u16 = p => d.getUint16(p, le);
+    const u32 = p => d.getUint32(p, le);
+    if (u16(tiff + 2) !== 0x002A) return {};
+
+    const leggiIFD = (base) => {
+      const voci = {};
+      const n = u16(base);
+      for (let i = 0; i < n; i++) {
+        const e = base + 2 + i * 12;
+        voci[u16(e)] = { tipo: u16(e + 2), conta: u32(e + 4), val: e + 8 };
+      }
+      return voci;
+    };
+    const razionale = (p) => u32(p, le) / (u32(p + 4, le) || 1);
+    const gradi = (p) => razionale(p) + razionale(p + 8) / 60 + razionale(p + 16) / 3600;
+    const stringa = (v) => {
+      const p = v.conta > 4 ? tiff + u32(v.val) : v.val;
+      let s = '';
+      for (let i = 0; i < v.conta - 1; i++) s += String.fromCharCode(d.getUint8(p + i));
+      return s;
+    };
+
+    const ifd0 = leggiIFD(tiff + u32(tiff + 4));
+    const out = {};
+
+    // data dello scatto: sta nel sotto-IFD Exif (0x8769), tag 0x9003
+    if (ifd0[0x8769]) {
+      const sub = leggiIFD(tiff + u32(ifd0[0x8769].val));
+      const t = sub[0x9003] || sub[0x9004];
+      if (t) {
+        const g = stringa(t);                              // "2026:09:24 21:14:03"
+        const m = g.match(/^(\d{4}):(\d{2}):(\d{2})/);
+        if (m) out.data = `${m[1]}-${m[2]}-${m[3]}`;
+      }
+    }
+
+    // coordinate: sotto-IFD GPS (0x8825)
+    if (ifd0[0x8825]) {
+      const g = leggiIFD(tiff + u32(ifd0[0x8825].val));
+      if (g[0x0002] && g[0x0004]) {
+        const lat = gradi(tiff + u32(g[0x0002].val));
+        const lon = gradi(tiff + u32(g[0x0004].val));
+        const rifLat = g[0x0001] ? String.fromCharCode(d.getUint8(g[0x0001].val)) : 'N';
+        const rifLon = g[0x0003] ? String.fromCharCode(d.getUint8(g[0x0003].val)) : 'E';
+        if (isFinite(lat) && isFinite(lon)) {
+          out.lat = rifLat === 'S' ? -lat : lat;
+          out.lon = rifLon === 'W' ? -lon : lon;
+        }
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+// ---- COPIA LOCALE DEI VINI ----
+// La cache del service worker vale solo per gli URL gia' visitati: in cantina,
+// senza rete, una ricerca nuova non avrebbe risposta. Qui teniamo una copia
+// vera della lista nel telefono, aggiornata a ogni apertura. La ricerca
+// "l'ho gia' bevuto?" gira su questa copia: istantanea, e funziona offline.
+
+const Locale = (() => {
+  const DB = 'eno-locale', STORE = 'dati';
+  function apri() {
+    return new Promise((ok, ko) => {
+      const r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = () => {
+        if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE);
+      };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ko(r.error);
+    });
+  }
+  return {
+    async salva(chiave, valore) {
+      try {
+        const db = await apri();
+        return new Promise(ok => {
+          const t = db.transaction(STORE, 'readwrite');
+          t.objectStore(STORE).put(valore, chiave);
+          t.oncomplete = () => ok(true);
+          t.onerror = () => ok(false);
+        });
+      } catch { return false; }
+    },
+    async leggi(chiave) {
+      try {
+        const db = await apri();
+        return new Promise(ok => {
+          const t = db.transaction(STORE, 'readonly');
+          const r = t.objectStore(STORE).get(chiave);
+          r.onsuccess = () => ok(r.result);
+          r.onerror = () => ok(undefined);
+        });
+      } catch { return undefined; }
+    },
+  };
+})();
+
+let viniLocali = [];   // copia in memoria, per cercare senza aspettare
+
+async function caricaCopiaLocale() {
+  const d = await Locale.leggi('vini');
+  if (d && Array.isArray(d.lista)) { viniLocali = d.lista; return d; }
+  return null;
+}
+
+async function aggiornaCopiaLocale(lista) {
+  if (!Array.isArray(lista) || !lista.length) return;
+  viniLocali = lista;
+  await Locale.salva('vini', { lista, quando: Date.now() });
+}
+
+function normalizza(t) {
+  return (t || '').toString().toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+// la stessa ricerca che faceva il server, ma sui dati del telefono
+function cercaLocale(q, limite = 8) {
+  const n = normalizza(q).trim();
+  if (n.length < 2) return [];
+  return viniLocali
+    .filter(v => normalizza(v.nome).includes(n) || normalizza(v.produttore).includes(n))
+    .sort((a, b) => (b.data_degustazione || '').localeCompare(a.data_degustazione || ''))
+    .slice(0, limite);
+}
+
+// i vini bevuti vicino a un punto, calcolati in locale (serve offline in "Qui")
+function bevutiViciniLocale(lat, lon, raggioKm = 40) {
+  const kx = Math.cos(lat * Math.PI / 180) * 111.32;
+  return viniLocali
+    .filter(v => v.lat != null && v.lon != null)
+    .map(v => ({ ...v, km: +Math.sqrt(Math.pow((v.lat - lat) * 110.57, 2)
+                                    + Math.pow((v.lon - lon) * kx, 2)).toFixed(1) }))
+    .filter(v => v.km <= raggioKm)
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 20);
+}
+
+// ---- OFFLINE: guscio in cache + coda di invio ----
+// In cantina o in roaming la rete manca proprio nei dieci secondi che contano.
+// Qui la foto e i dati finiscono in IndexedDB e partono da soli quando la linea torna.
+
+let SW_PRONTO = false;
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(() => { SW_PRONTO = true; })
+      .catch(e => console.warn('service worker non registrato', e));
+  });
+}
+
+const Coda = (() => {
+  const DB = 'eno-coda', STORE = 'voci';
+  function apri() {
+    return new Promise((ok, ko) => {
+      const r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = () => {
+        if (!r.result.objectStoreNames.contains(STORE))
+          r.result.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+      };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ko(r.error);
+    });
+  }
+  async function tx(modo, fn) {
+    const db = await apri();
+    return new Promise((ok, ko) => {
+      const t = db.transaction(STORE, modo);
+      const req = fn(t.objectStore(STORE));
+      t.oncomplete = () => ok(req && req.result);
+      t.onerror = () => ko(t.error);
+    });
+  }
+  return {
+    aggiungi: (voce) => tx('readwrite', s => s.add({ ...voce, creata: Date.now() })),
+    tutte:    ()     => tx('readonly',  s => s.getAll()),
+    rimuovi:  (id)   => tx('readwrite', s => s.delete(id)),
+    conta:    ()     => tx('readonly',  s => s.count()),
+  };
+})();
+
+async function aggiornaBadgeCoda() {
+  let n = 0;
+  try { n = await Coda.conta(); } catch { return; }
+  const b = document.getElementById('badge-coda');
+  if (!b) return;
+  b.style.display = n ? 'flex' : 'none';
+  b.textContent = n === 1 ? '1 in attesa di rete' : `${n} in attesa di rete`;
+}
+
+// manda una voce della coda: prima la foto, poi i campi
+async function inviaVoce(v) {
+  const h = CHIAVE ? { 'Authorization': 'Bearer ' + CHIAVE } : {};
+  if (v.blob) {
+    const fd = new FormData();
+    fd.append('foto', v.blob, 'etichetta.jpg');
+    if (v.lat != null) fd.append('lat', v.lat);
+    if (v.lon != null) fd.append('lon', v.lon);
+    fd.append('fonte', (v.payload && v.payload.fonte) || 'ristorante');
+    const r = await fetch(API + '/api/cattura', { method: 'POST', body: fd, headers: h });
+    if (!r.ok) throw new Error('cattura ' + r.status);
+    const d = await r.json();
+    if (v.payload && Object.keys(v.payload).length) {
+      await fetch(API + '/api/vini/' + d.id, {
+        method: 'PUT', headers: { ...h, 'Content-Type': 'application/json' },
+        body: JSON.stringify(v.payload),
+      });
+    }
+  } else {
+    const r = await fetch(API + '/api/vini', {
+      method: 'POST', headers: { ...h, 'Content-Type': 'application/json' },
+      body: JSON.stringify(v.payload),
+    });
+    if (!r.ok) throw new Error('vini ' + r.status);
+  }
+}
+
+let sincronizzando = false;
+async function sincronizzaCoda(silenzioso) {
+  if (sincronizzando || !navigator.onLine) return;
+  sincronizzando = true;
+  let inviate = 0;
+  try {
+    const voci = await Coda.tutte();
+    for (const v of voci) {
+      try { await inviaVoce(v); await Coda.rimuovi(v.id); inviate++; }
+      catch (e) { console.warn('invio rimandato', e); break; }   // niente linea: si riprova dopo
+    }
+  } catch (e) { console.warn(e); }
+  sincronizzando = false;
+  await aggiornaBadgeCoda();
+  if (inviate) {
+    if (!silenzioso) showToast(`↑ ${inviate === 1 ? 'Vino inviato' : inviate + ' vini inviati'}`);
+    await loadStats(); await loadWines();
+  }
+}
+
+window.addEventListener('online', () => { showToast('\u{1F4F6} Rete tornata'); sincronizzaCoda(); });
+window.addEventListener('offline', () => showToast('\u{1F4F4} Offline: i vini restano in coda'));
+
+// ---- L'HO GIA' BEVUTO? ----
+let giaTimer = null;
+function debounceGia() {
+  clearTimeout(giaTimer);
+  giaTimer = setTimeout(cercaGia, 320);
+}
+
+async function cercaGia() {
+  const q = document.getElementById('gia-search').value.trim();
+  const grid = document.getElementById('gia-grid');
+  const esito = document.getElementById('gia-esito');
+  if (q.length < 3) {
+    esito.innerHTML = '';
+    grid.innerHTML = `<div class="empty-state"><div class="icon">\u{1F50E}</div>
+      <h3>L'ho gi\u00e0 bevuto?</h3><p>Scrivi almeno tre lettere.</p></div>`;
+    return;
+  }
+  // La ricerca gira sulla copia locale: risponde subito e funziona senza rete.
+  if (!viniLocali.length) await caricaCopiaLocale();
+  let t = cercaLocale(q);
+  if (!t.length && navigator.onLine) {
+    // per sicurezza, se in locale non c'e' nulla e la rete c'e', chiedi al server
+    const d = await apiFetch('/api/gia-bevuto?q=' + encodeURIComponent(q));
+    t = (d && d.trovati) || [];
+  }
+  if (!t.length) {
+    esito.innerHTML = `<span class="no">Mai bevuto, o almeno non l'hai segnato.</span>`;
+    grid.innerHTML = `<div class="empty-state"><div class="icon">\u{1F377}</div>
+      <h3>Nessun ricordo di "${q}"</h3>
+      <p>Se lo assaggi stasera, aggiungilo: la prossima volta te lo ricordo io.</p></div>`;
+    return;
+  }
+  esito.innerHTML = `<span class="si">S\u00ec, ${t.length === 1 ? 'una volta' : t.length + ' volte'}.</span>`;
+  grid.innerHTML = t.map(v => {
+    const dove = [v.ristorante, v.citta || v.comune,
+                  (v.paese && v.paese !== 'Italia') ? v.paese : null].filter(Boolean).join(', ');
+    return `<div class="cat-card gia-card" onclick="showDetail(${v.id})">
+      <div class="gia-quando">${v.data_degustazione ? dataLunga(v.data_degustazione) : 'data non segnata'}</div>
+      <div class="cat-nome">${v.nome}${v.annata ? ' ' + v.annata : ''}</div>
+      ${v.produttore ? `<div class="cat-uvaggio">${v.produttore}</div>` : ''}
+      ${dove ? `<div class="card-luogo">${dove}</div>` : ''}
+      ${v.punteggio ? `<div class="gia-voto">${stars(v.punteggio)}</div>` : ''}
+      ${v.note ? `<div class="gia-nota">\u201c${v.note}\u201d</div>` : ''}
+    </div>`;
+  }).join('');
+  // showDetail legge da currentWines: assicuriamoci che ci siano
+  const noti = new Set(currentWines.map(w => w.id));
+  t.forEach(v => { if (!noti.has(v.id)) currentWines.push(v); });
+}
+
+function dataLunga(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleDateString('it-IT', { day:'numeric', month:'long', year:'numeric' }).toUpperCase();
+}
+
+// Dopo il riconoscimento, confronta con lo storico e lo dice subito.
+async function controllaSeGiaBevuto(nome, produttore) {
+  const box = document.getElementById('ai-gia');
+  if (!box) return;
+  const chiave = (nome || produttore || '').trim();
+  if (chiave.length < 3) return;
+  box.innerHTML = `<div class="gia-avviso attesa">controllo nei tuoi vini\u2026</div>`;
+  if (!viniLocali.length) await caricaCopiaLocale();
+  let t = cercaLocale(chiave);
+  if (!t.length && navigator.onLine) {
+    const d = await apiFetch('/api/gia-bevuto?q=' + encodeURIComponent(chiave));
+    t = (d && d.trovati) || [];
+  }
+  if (!t.length) {
+    box.innerHTML = `<div class="gia-avviso nuovo">\u2728 <b>Non l'hai mai segnato.</b> Sarebbe il primo.</div>`;
+    return;
+  }
+  const v = t[0];
+  const dove = [v.ristorante, v.citta || v.comune,
+                (v.paese && v.paese !== 'Italia') ? v.paese : null].filter(Boolean).join(', ');
+  box.innerHTML = `
+    <div class="gia-avviso si">
+      <div class="gia-titolo">\u{1F377} Gi\u00e0 bevuto${t.length > 1 ? ` \u00b7 ${t.length} volte` : ''}</div>
+      <div class="gia-riga"><b>${v.nome}${v.annata ? ' ' + v.annata : ''}</b></div>
+      ${dove ? `<div class="gia-riga">${dove}</div>` : ''}
+      ${v.data_degustazione ? `<div class="gia-riga">${dataLunga(v.data_degustazione)}</div>` : ''}
+      ${v.punteggio ? `<div class="gia-voto">${stars(v.punteggio)}</div>` : ''}
+      ${v.note ? `<div class="gia-nota">\u201c${v.note}\u201d</div>` : ''}
+    </div>`;
+}
+
+// ---- FILTRI DELLA CANTINA ----
+// Erano tre voci di navigazione che mostravano la stessa lista filtrata:
+// ora sono chip dentro la pagina, dove si capisce che sono filtri.
+let filtroCantina = 'tutti';
+
+function filtraCantina(quale) {
+  filtroCantina = quale;
+  document.querySelectorAll('#filtri-cantina .chip').forEach(c =>
+    c.classList.toggle('attivo', c.dataset.filtro === quale));
+  loadWines();
+}
+
+function setTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab)?.classList.add('active');
+  const isCat = tab === 'catalogo';
+  const isQui = tab === 'qui';
+  const isGia = tab === 'gia';
+  const isLista = !isCat && !isQui && !isGia;
+  const f = document.getElementById('filtri-cantina');
+  if (f) f.style.display = isLista ? 'flex' : 'none';
+  const pd = document.querySelector('.piede');
+  if (pd) pd.style.display = isLista ? 'block' : 'none';   // la chiave solo in Cantina
+  document.getElementById('catalog-section').style.display = isCat ? 'block' : 'none';
+  document.getElementById('qui-section').style.display = isQui ? 'block' : 'none';
+  document.getElementById('gia-section').style.display = isGia ? 'block' : 'none';
+  document.getElementById('wine-grid').style.display = isLista ? 'grid' : 'none';
+  document.getElementById('stats-bar').style.display = isLista ? 'flex' : 'none';
+  document.querySelector('.controls').style.display = isLista ? 'flex' : 'none';
+  if (isCat) {
+    document.querySelector('.header-title').innerHTML = 'Catalogo<br><em>Nazionale</em>';
+    loadCatalogo();
+  } else if (isQui) {
+    document.querySelector('.header-title').innerHTML = 'Vini<br><em>di qui</em>';
+    loadQui();
+  } else if (isGia) {
+    document.querySelector('.header-title').innerHTML = 'Gi\u00e0<br><em>bevuto?</em>';
+    setTimeout(() => document.getElementById('gia-search').focus(), 100);
+  } else {
+    document.querySelector('.header-title').innerHTML = 'Eno<br><em>Ricordo</em>';
+    loadWines();
+  }
+}
+
+// ---- COSA SI BEVE QUI ----
+let quiCache = null;
+
+function loadQui(force) {
+  const grid = document.getElementById('qui-grid');
+  if (quiCache && !force) return renderQui(quiCache);
+  if (!navigator.geolocation) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div>
+      <h3>Posizione non disponibile</h3><p>Questo browser non espone il GPS.</p></div>`;
+    return;
+  }
+  grid.innerHTML = `<div class="empty-state"><div class="icon">📍</div>
+    <h3>Individuo dove sei…</h3></div>`;
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const { latitude: lat, longitude: lon } = pos.coords;
+    const data = await apiFetch(`/api/qui?lat=${lat}&lon=${lon}`);
+    if (!data || data.offline) {
+      // Senza rete non possiamo sapere le denominazioni della zona
+      // (le calcola il server sui 7.856 comuni), ma i vini che hai bevuto
+      // qui li sappiamo lo stesso: hanno le coordinate nella copia locale.
+      if (!viniLocali.length) await caricaCopiaLocale();
+      const vicini = bevutiViciniLocale(lat, lon);
+      mostraAvvisoOffline();
+      quiCache = null;
+      renderQui({
+        posizione: { citta: vicini[0]?.citta || 'Dove sei ora', provincia: null,
+                     regione: null, paese: vicini[0]?.paese || null, italia: false },
+        denominazioni: [], totale: 0, bevuti_qui: vicini,
+      });
+      return;
+    }
+    if (data.error) {
+      grid.innerHTML = `<div class="empty-state"><div class="icon">🌍</div>
+        <h3>Zona non coperta</h3><p>Il catalogo copre le denominazioni italiane.</p></div>`;
+      return;
+    }
+    quiCache = data;
+    const noti = new Set(currentCatalogWines.map(w => w.id));
+    data.denominazioni.forEach(d => { if (!noti.has(d.id)) currentCatalogWines.push(d); });
+    renderQui(data);
+  }, err => {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🚫</div>
+      <h3>Posizione negata</h3><p>Serve l'accesso al GPS per sapere dove ti trovi.</p></div>`;
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+}
+
+function renderQui(data) {
+  const p = data.posizione;
+  document.getElementById('qui-comune').textContent = p.citta || p.comune || '—';
+  document.getElementById('qui-prov').textContent =
+    [p.provincia, p.regione, p.italia ? null : p.paese].filter(Boolean).join(' · ');
+
+  const bevuti = data.bevuti_qui || [];
+  const qui = data.denominazioni.filter(d => d.qui);
+  const vicino = data.denominazioni.filter(d => !d.qui);
+
+  // le tue bottiglie bevute da queste parti: vale in Italia come all'estero
+  const cardBevuto = v => {
+    const dove = [v.ristorante, v.citta].filter(Boolean).join(', ');
+    return `<div class="cat-card qui-card" onclick="showDetail(${v.id})">
+      <span class="qui-badge">bevuto qui</span>
+      <div class="gia-quando">${v.data_degustazione ? dataLunga(v.data_degustazione) : ''}</div>
+      <div class="cat-nome">${v.nome}${v.annata ? ' ' + v.annata : ''}</div>
+      ${v.produttore ? `<div class="cat-uvaggio">${v.produttore}</div>` : ''}
+      ${dove ? `<div class="card-luogo">${dove}</div>` : ''}
+      ${v.punteggio ? `<div class="gia-voto">${stars(v.punteggio)}</div>` : ''}
+    </div>`;
+  };
+
+  const cardDenom = d => `
+    <div class="cat-card qui-card ${d.qui ? '' : 'altrove'}" onclick="openCatDetail(${d.id})">
+      <span class="qui-badge ${d.qui ? '' : 'vicino'}">${d.qui ? d.denominazione : 'qui vicino'}</span>
+      <div class="cat-nome">${d.nome}</div>
+      <div class="cat-regione">${d.tipologia || 'Vino'}</div>
+      ${d.uvaggio ? `<div class="cat-uvaggio">${d.uvaggio}</div>` : ''}
+      ${d.zona_produzione ? `<div class="cat-uvaggio" style="font-style:normal;font-size:12px">${d.zona_produzione}</div>` : ''}
+    </div>`;
+
+  // la nota in testa cambia a seconda che tu sia in Italia o no
+  const nota = document.getElementById('qui-note');
+  if (p.italia) {
+    nota.textContent = vicino.length
+      ? `${qui.length} denominazioni in provincia di ${p.provincia}, altre ${vicino.length} a breve distanza.`
+      : `${qui.length} denominazioni in provincia di ${p.provincia}.`;
+  } else {
+    nota.textContent = bevuti.length
+      ? `Il catalogo copre le denominazioni italiane, ma qui hai già bevuto ${bevuti.length === 1 ? 'un vino' : bevuti.length + ' vini'}.`
+      : `Il catalogo copre le denominazioni italiane. Qui non hai ancora segnato niente — fotografa la prima etichetta.`;
+  }
+
+  const html = bevuti.map(cardBevuto).join('') + qui.map(cardDenom).join('') + vicino.map(cardDenom).join('');
+  document.getElementById('qui-grid').innerHTML = html ||
+    `<div class="empty-state"><div class="icon">🍷</div>
+      <h3>${p.italia ? 'Nessuna denominazione qui' : 'Primo vino di ' + (p.citta || 'questo posto')}</h3>
+      <p>Usa “Foto Vino” o “+ Aggiungi”: la città la riempie il GPS.</p></div>`;
+}
+
+// ---- API CALLS ----
+// ---- CHIAVE D'ACCESSO ----
+// Sta nel telefono (localStorage). La prima volta arriva dal link (...?k=...)
+// oppure la si incolla una volta sola: dopo non si digita piu' niente.
+const CHIAVE_KEY = 'eno_token';
+
+function leggiChiave() {
+  try {
+    const u = new URLSearchParams(location.search).get('k');
+    if (u) {
+      localStorage.setItem(CHIAVE_KEY, u);
+      // La chiave RESTA nell'indirizzo di proposito: su iPhone "Aggiungi alla Home"
+      // fotografa l'URL corrente, e togliendola il collegamento nasceva senza chiave.
+      // In standalone la barra degli indirizzi non si vede nemmeno.
+      return u;
+    }
+    return localStorage.getItem(CHIAVE_KEY) || '';
+  } catch { return ''; }
+}
+
+let CHIAVE = leggiChiave();
+
+// Schermata d'accesso: accetta la chiave nuda oppure il link intero incollato.
+function chiediChiave(messaggio) {
+  if (document.getElementById('schermata-chiave')) return;
+  const d = document.createElement('div');
+  d.id = 'schermata-chiave';
+  d.className = 'chiave-overlay';
+  d.innerHTML = `
+    <div class="chiave-box">
+      <div class="chiave-logo">\u{1F377}</div>
+      <h2>EnoRicordo</h2>
+      <p>${messaggio || 'Incolla qui la chiave, o il link intero che ti sei salvato.'}</p>
+      <input id="chiave-input" class="search-input" autocomplete="off"
+        autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="chiave oppure https://\u2026?k=\u2026">
+      <button class="btn btn-primary" style="width:100%;margin-top:12px"
+        onclick="salvaChiave()">Entra</button>
+      <div class="chiave-aiuto">Si incolla una volta sola: resta salvata su questo telefono.</div>
+    </div>`;
+  document.body.appendChild(d);
+  setTimeout(() => document.getElementById('chiave-input').focus(), 150);
+  d.addEventListener('keydown', e => { if (e.key === 'Enter') salvaChiave(); });
+}
+
+function salvaChiave() {
+  let v = (document.getElementById('chiave-input').value || '').trim();
+  if (!v) return;
+  // se ha incollato tutto il link, tiriamo fuori il pezzo dopo k=
+  const m = v.match(/[?&]k=([^&\s]+)/);
+  if (m) v = decodeURIComponent(m[1]);
+  CHIAVE = v;
+  try { localStorage.setItem(CHIAVE_KEY, CHIAVE); } catch {}
+  location.replace(location.pathname + '?k=' + encodeURIComponent(CHIAVE));
+}
+
+async function apiFetch(path, opts = {}) {
+  const o = { ...opts, headers: { ...(opts.headers || {}) } };
+  if (CHIAVE) o.headers['Authorization'] = 'Bearer ' + CHIAVE;
+  try {
+    const res = await fetch(API + path, o);
+    if (res.status === 401) {
+      chiediChiave('Chiave errata o mancante. Incolla la chiave di EnoRicordo:');
+      return null;
+    }
+    return await res.json();
+  } catch (e) {
+    console.error(e);
+    showToast('\u274C Errore di connessione');
+    return null;
+  }
+}
+
+async function loadStats() {
+  const data = await apiFetch('/api/stats');
+  if (!data) return;
+
+  document.getElementById('header-sub').textContent = `${data.totale} vini memorizzati`;
+
+  const bar = document.getElementById('stats-bar');
+  bar.innerHTML = `
+    <div class="stat-pill"><span class="n">${data.totale}</span> vini totali</div>
+    <div class="stat-pill"><span class="n">${data.ristorante}</span> da ristorante</div>
+    <div class="stat-pill"><span class="n">${data.preferiti}</span> ❤️ preferiti</div>
+    ${(data.tipologie||[]).map(t => `<div class="stat-pill"><span class="n">${t.n}</span> ${t.tipologia}</div>`).join('')}
+  `;
+}
+
+async function loadWines() {
+  const q = document.getElementById('search').value;
+  const tipo = document.getElementById('filter-tipo').value;
+
+  let params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (tipo) params.set('tipologia', tipo);
+  if (filtroCantina === 'ristorante') params.set('fonte', 'ristorante');
+  if (filtroCantina === 'preferiti') params.set('preferiti', '1');
+
+  const data = await apiFetch('/api/vini?' + params);
+
+  if (data && Array.isArray(data.vini) && !data.offline) {
+    currentWines = data.vini;
+    // la lista intera (senza filtri) e' la copia di riferimento per l'offline
+    if (!q && !tipo && filtroCantina === 'tutti') aggiornaCopiaLocale(data.vini);
+  } else {
+    // niente rete: si lavora sulla copia nel telefono
+    if (!viniLocali.length) await caricaCopiaLocale();
+    let l = viniLocali;
+    if (q) l = cercaLocale(q, 200);
+    if (tipo) l = l.filter(v => v.tipologia === tipo);
+    if (filtroCantina === 'preferiti') l = l.filter(v => v.preferito);
+    if (filtroCantina === 'ristorante') l = l.filter(v => v.fonte === 'ristorante');
+    currentWines = l;
+    mostraAvvisoOffline();
+  }
+  if (filtroCantina === 'cantina') currentWines = currentWines.filter(v => (v.quantita || 0) > 0);
+  renderWines();
+}
+
+// "Reims, Francia · 24 set" — dove e quando, se lo sappiamo
+function luogoRiga(v) {
+  const dove = [v.citta || v.comune, (v.paese && v.paese !== 'Italia') ? v.paese : null]
+    .filter(Boolean).join(', ');
+  const q = v.data_degustazione ? dataBreve(v.data_degustazione) : '';
+  if (!dove && !q) return '';
+  return `<div class="card-luogo">${[dove, q].filter(Boolean).join(' \u00b7 ')}</div>`;
+}
+
+function dataBreve(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+}
+
+function renderWines() {
+  const grid = document.getElementById('wine-grid');
+  if (!currentWines.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🍾</div>
+        <h3>Nessun vino trovato</h3>
+        <p>Aggiungi il primo vino alla tua cantina!</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = currentWines.map((v, i) => `
+    <div class="wine-card" style="animation-delay:${i*40}ms" onclick="showDetail(${v.id})">
+      <div class="card-photo">
+        ${v.foto_url
+          ? `<img src="${v.foto_url}" alt="${v.nome}" loading="lazy">`
+          : `<div class="card-photo-placeholder">${tipoEmoji(v.tipologia)}</div>`}
+        <span class="card-tipo-badge tipo-${(v.tipologia||'altro').toLowerCase()}">${v.tipologia||'Vino'}</span>
+        ${v.fonte === 'ristorante' ? `<span class="fonte-badge">🍽 ${v.ristorante||'Ristorante'}</span>` : ''}
+        <button class="fav-btn" onclick="toggleFav(event,${v.id},${v.preferito})">${v.preferito ? '❤️' : '🤍'}</button>
       </div>
-      ${wine.rating ? `<div class="star-badge"><span class="ms ms-filled" style="font-size:12px;color:var(--primary);">star</span>${wine.rating}</div>` : ''}
+      <div class="card-body">
+        <div class="card-nome">${v.nome}</div>
+        ${v.produttore ? `<div class="card-produttore">${v.produttore}</div>` : ''}
+        <div class="card-meta">
+          ${v.annata ? `<span class="meta-tag">${v.annata}</span>` : ''}
+          ${v.regione ? `<span class="meta-tag">${v.regione}</span>` : ''}
+          ${v.uvaggio ? `<span class="meta-tag">${v.uvaggio}</span>` : ''}
+          ${v.gradi ? `<span class="meta-tag">${v.gradi}%</span>` : ''}
+          ${v.quantita > 0 ? `<span class="meta-tag">🍾×${v.quantita}</span>` : ''}
+        </div>
+        ${luogoRiga(v)}
+        ${v.punteggio ? `<div class="card-stars">${stars(v.punteggio)}</div>` : ''}
+      </div>
     </div>
-    <div class="wine-card-info">
-      <span class="wine-region">${wine.region || wine.type}</span>
-      <div class="wine-name serif">${wine.name}</div>
-      <div class="divider-line"></div>
+  `).join('');
+}
+
+function stars(n) {
+  return [1,2,3,4,5].map(i => `<span class="star ${i<=n?'on':''}">★</span>`).join('');
+}
+
+function tipoEmoji(t) {
+  return {Rosso:'🍷',Bianco:'🥂',Rosato:'🌸',Spumante:'🫧',Passito:'🍯'}[t] || '🍾';
+}
+
+// ---- DETAIL ----
+async function showDetail(id) {
+  const v = currentWines.find(w => w.id == id);
+  if (!v) return;
+
+  const el = document.getElementById('dettaglio-content');
+  el.innerHTML = `
+    <div class="detail-header">
+      ${v.foto_url
+        ? `<img src="${v.foto_url}" alt="${v.nome}">`
+        : `<div style="font-size:80px;opacity:0.2">${tipoEmoji(v.tipologia)}</div>`}
+      <div class="detail-header-overlay"></div>
+      <div class="detail-header-text">
+        <div class="detail-nome">${v.nome}${v.annata ? ` <span style="font-weight:300;font-size:0.7em">${v.annata}</span>` : ''}</div>
+        ${v.produttore ? `<div class="detail-prod">${v.produttore}</div>` : ''}
+      </div>
+      <span class="card-tipo-badge tipo-${(v.tipologia||'altro').toLowerCase()}" style="position:absolute;top:16px;left:16px">${v.tipologia}</span>
     </div>
+    <div style="padding:24px 28px 28px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+        ${infoRow('🌍 Origine', [v.regione, v.paese].filter(Boolean).join(', '))}
+        ${infoRow('🍇 Uvaggio', v.uvaggio)}
+        ${infoRow('💧 Gradazione', v.gradi ? v.gradi+'%' : null)}
+        ${infoRow('🏷 Prezzo', v.prezzo ? '€'+v.prezzo : null)}
+        ${infoRow('🍾 In cantina', v.quantita !== null ? v.quantita+' bottiglie' : null)}
+        ${infoRow('📦 Posizione', v.posizione)}
+        ${v.fonte === 'ristorante' ? infoRow('🍽 Ristorante', v.ristorante) : ''}
+      </div>
+      ${v.punteggio ? `<div style="margin-bottom:16px"><div style="font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:0.1em;color:var(--fog);margin-bottom:6px">PUNTEGGIO</div><div class="card-stars">${stars(v.punteggio)}</div></div>` : ''}
+      ${v.note ? `<div style="margin-bottom:20px"><div style="font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:0.1em;color:var(--fog);margin-bottom:6px">NOTE DI DEGUSTAZIONE</div><p style="font-size:16px;color:var(--ink);line-height:1.6;font-style:italic">"${v.note}"</p></div>` : ''}
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-outline" onclick="openEditModal(${v.id})">✏️ Modifica</button>
+        <button class="btn" style="background:var(--cream);color:var(--fog)" onclick="deleteVino(${v.id})">🗑 Elimina</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-dettaglio').style.display = 'flex';
+}
+
+function infoRow(label, value) {
+  if (!value) return '';
+  return `<div style="background:var(--cream);border-radius:10px;padding:12px">
+    <div style="font-family:Inter,system-ui,sans-serif;font-size:10px;letter-spacing:0.1em;color:var(--fog);margin-bottom:4px">${label}</div>
+    <div style="font-size:15px;color:var(--ink)">${value}</div>
   </div>`;
 }
 
-function renderCollection() {
-  const grid = document.getElementById('wine-grid');
-  const empty = document.getElementById('empty-collection');
-  let filtered = currentFilter === 'all' ? wines : wines.filter(w => w.type === currentFilter);
-  if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; }
-  else { empty.style.display = 'none'; grid.innerHTML = filtered.map(renderWineCard).join(''); }
+// ---- PHOTO AI ----
+// riduce la foto lato browser prima dell'upload
+function riduciImmagine(file, latoMax, qualita) {
+  return new Promise(resolve => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scala = Math.min(1, latoMax / Math.max(img.width, img.height));
+      if (scala === 1 && file.size < 600000) return resolve(file);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scala);
+      c.height = Math.round(img.height * scala);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => resolve(b || file), 'image/jpeg', qualita);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
 }
 
-function filterWines(type, el) {
-  currentFilter = type;
-  document.querySelectorAll('.filter-row .tag').forEach(t => t.className = 'tag tag-inactive');
-  el.className = 'tag tag-active';
-  renderCollection();
-}
+async function handlePhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
 
-function openDetail(id) {
-  currentWineId = id;
-  const wine = wines.find(w => w.id === id);
-  if (!wine) return;
-  const col = getWineColor(id);
-  const tasteTags = wine.notes ? wine.notes.split(',').map(t => t.trim()).filter(Boolean) : [];
-  document.getElementById('detail-content').innerHTML = `
-    <div class="detail-hero">
-      <div style="width:100%;height:100%;background:${col};display:flex;align-items:center;justify-content:center;">
-        <span class="ms ms-filled" style="font-size:120px;color:rgba(255,255,255,0.12);">wine_bar</span>
-      </div>
-      <div class="detail-hero-overlay"></div>
-      <div class="detail-hero-content">
-        <span class="hero-label">${wine.region || wine.type}</span>
-        <h2 class="hero-title">${wine.name}</h2>
-        <div class="hero-badges">
-          ${wine.vintage ? `<div class="hero-badge"><span class="hero-badge-label">Annata</span><span class="hero-badge-value serif">${wine.vintage}</span></div>` : ''}
-          <div class="hero-badge"><span class="hero-badge-label">Tipo</span><span class="hero-badge-value serif">${wine.type.charAt(0).toUpperCase()+wine.type.slice(1)}</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="detail-content">
-      ${wine.rating ? `<div class="detail-section"><span class="detail-section-label">Voto personale</span><div style="display:flex;align-items:baseline;gap:8px;"><span class="rating-big">${wine.rating}</span><span style="font-size:18px;color:var(--secondary);">/ 100</span></div></div>` : ''}
-      ${wine.producer ? `<div class="detail-section" style="background:var(--bg2);padding:20px;margin:0 -20px 28px;padding-left:20px;padding-right:20px;"><span class="detail-section-label">Produttore</span><div class="serif" style="font-size:22px;color:var(--on-bg);">${wine.producer}</div></div>` : ''}
-      ${tasteTags.length ? `<div class="detail-section"><span class="detail-section-label">Note di degustazione</span><div class="taste-tags">${tasteTags.map((t,i) => `<span class="taste-tag${i===0?' highlight':''}">${t}</span>`).join('')}</div></div>` : ''}
-      <div class="spec-grid" style="margin-top:24px;">
-        ${wine.vintage ? `<div class="spec-card"><span class="spec-label">Annata</span><span class="spec-value serif">${wine.vintage}</span></div>` : ''}
-        <div class="spec-card"><span class="spec-label">Tipo</span><span class="spec-value serif" style="font-size:20px;">${wine.type.charAt(0).toUpperCase()+wine.type.slice(1)}</span></div>
-      </div>
-      <button onclick="deleteWine('${wine.id}')" style="width:100%;margin-top:32px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:0.5px solid rgba(186,26,26,0.2);background:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--error);">
-        <span class="ms" style="font-size:18px;color:var(--error);">delete</span>Rimuovi dalla cantina
-      </button>
-    </div>`;
-  navigate('detail');
-}
-
-function navigate(screen) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + screen).classList.add('active');
-  if (screen === 'collection') renderCollection();
-  if (screen === 'profile') renderProfile();
-}
-
-function openAddModal(prefill) {
-  editMode = false;
-  document.getElementById('edit-id').value = '';
-  document.getElementById('modal-title').textContent = 'Aggiungi vino';
-  document.getElementById('modal-sub').textContent = 'Inserisci i dati del vino manualmente';
-  document.getElementById('modal-save-btn').textContent = 'Aggiungi alla cantina';
-  ['name','producer','region','vintage','notes'].forEach(f => document.getElementById('f-'+f).value = prefill?.[f]||'');
-  document.getElementById('f-type').value = prefill?.type || 'rosso';
-  document.getElementById('f-rating').value = prefill?.rating || '';
-  document.getElementById('add-modal').classList.add('open');
-}
-
-function editCurrentWine() {
-  const wine = wines.find(w => w.id === currentWineId);
-  if (!wine) return;
-  editMode = true;
-  document.getElementById('edit-id').value = wine.id;
-  document.getElementById('modal-title').textContent = 'Modifica vino';
-  document.getElementById('modal-sub').textContent = 'Aggiorna i dati del vino';
-  document.getElementById('modal-save-btn').textContent = 'Salva modifiche';
-  document.getElementById('f-name').value = wine.name;
-  document.getElementById('f-producer').value = wine.producer || '';
-  document.getElementById('f-region').value = wine.region || '';
-  document.getElementById('f-vintage').value = wine.vintage || '';
-  document.getElementById('f-type').value = wine.type || 'rosso';
-  document.getElementById('f-rating').value = wine.rating || '';
-  document.getElementById('f-notes').value = wine.notes || '';
-  document.getElementById('add-modal').classList.add('open');
-}
-
-function saveWine() {
-  const name = document.getElementById('f-name').value.trim();
-  if (!name) { showToast('Inserisci il nome del vino'); return; }
-  const editId = document.getElementById('edit-id').value;
-  const wine = {
-    id: editId || Date.now().toString(36)+Math.random().toString(36).slice(2),
-    name, producer: document.getElementById('f-producer').value.trim(),
-    region: document.getElementById('f-region').value.trim(),
-    vintage: document.getElementById('f-vintage').value,
-    type: document.getElementById('f-type').value,
-    rating: document.getElementById('f-rating').value,
-    notes: document.getElementById('f-notes').value.trim(),
-    addedAt: editId ? (wines.find(w=>w.id===editId)?.addedAt || Date.now()) : Date.now()
+  // Preview
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('foto-preview');
+    img.src = e.target.result;
+    img.style.display = 'block';
   };
-  if (editId) { const idx = wines.findIndex(w => w.id === editId); if (idx !== -1) wines[idx] = wine; showToast('Vino aggiornato'); }
-  else { wines.unshift(wine); showToast('Vino aggiunto alla cantina'); }
-  localStorage.setItem('digitalCellar', JSON.stringify(wines));
-  document.getElementById('add-modal').classList.remove('open');
-  if (editId) openDetail(editId); else navigate('collection');
+  reader.readAsDataURL(file);
+
+  document.getElementById('photo-zone').style.display = 'none';
+  document.getElementById('ai-loading').style.display = 'flex';
+  document.getElementById('ai-result').style.display = 'none';
+  document.getElementById('foto-actions').style.display = 'none';
+  document.getElementById('ristorante-field').style.display = 'none';
+
+  // Send to worker: la foto viene ridotta prima di partire.
+  // Un JPEG da 4 MB del telefono diventa ~150 KB, il riconoscimento e' molto piu' rapido
+  // e il modello legge comunque bene l'etichetta.
+  // l'EXIF va letto sull'originale: il ridimensionamento cancella i metadati
+  const ex = await leggiExif(file);
+  if (ex.lat != null && ex.lon != null) gpsUltimo = { lat: ex.lat, lon: ex.lon };
+  exifFoto = ex;
+  const ridotta = await riduciImmagine(file, 1280, 0.82);
+  fotoOffline = ridotta;                 // tenuta da parte: serve se la rete manca
+
+  if (!navigator.onLine) {
+    // niente rete: si salta il riconoscimento e si compila a mano.
+    // La foto parte da sola quando la linea torna.
+    document.getElementById('ai-loading').style.display = 'none';
+    document.getElementById('ristorante-field').style.display = 'block';
+    document.getElementById('foto-actions').style.display = 'flex';
+    aiData = { nome: '', fiducia: 'offline' };
+    document.getElementById('ai-result').style.display = 'block';
+    document.getElementById('ai-result').innerHTML = `
+      <div class="ai-result">
+        <div class="ai-result-nome">\u{1F4F4} Sei offline</div>
+        <div style="font-style:italic;color:var(--fog)">Foto salvata. Scrivi il nome se lo sai:
+        l'etichetta la leggo quando torna la rete.</div>
+        <input class="search-input" style="margin-top:10px" id="f-nome-offline"
+          placeholder="Nome del vino (facoltativo)">
+      </div>`;
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('foto', ridotta, 'etichetta.jpg');
+  let data = null;
+
+  try {
+    const res = await fetch(API + '/api/analizza-foto', {
+      method: 'POST', body: formData,
+      headers: CHIAVE ? { 'Authorization': 'Bearer ' + CHIAVE } : {},
+    });
+    data = await res.json();
+    if (!data || data.offline || !data.analisi) throw new Error('offline');
+
+    aiData = data.analisi;
+    fotoUrl = data.foto_url;
+
+    document.getElementById('ai-loading').style.display = 'none';
+    document.getElementById('ristorante-field').style.display = 'block';
+    document.getElementById('foto-actions').style.display = 'flex';
+
+    if (aiData) {
+      document.getElementById('ai-result').style.display = 'block';
+      document.getElementById('ai-result').innerHTML = `
+        <div class="ai-result">
+          <div class="ai-result-nome">${aiData.nome || 'Vino riconosciuto'}</div>
+          ${aiData.produttore ? `<div style="font-style:italic;color:var(--fog)">${aiData.produttore}</div>` : ''}
+          <div class="ai-result-meta">
+            ${aiData.annata ? `<span class="meta-tag">${aiData.annata}</span>` : ''}
+            ${aiData.tipologia ? `<span class="meta-tag">${aiData.tipologia}</span>` : ''}
+            ${aiData.regione ? `<span class="meta-tag">${aiData.regione}</span>` : ''}
+            ${aiData.uvaggio ? `<span class="meta-tag">${aiData.uvaggio}</span>` : ''}
+            ${aiData.gradi ? `<span class="meta-tag">${aiData.gradi}%</span>` : ''}
+          </div>
+          ${aiData.note ? `<p style="margin-top:10px;font-size:14px;font-style:italic;color:var(--fog)">${aiData.note}</p>` : ''}
+          <div style="margin-top:8px;font-family:Inter,system-ui,sans-serif;font-size:10px;color:${aiData.fiducia==='alta'?'green':aiData.fiducia==='media'?'orange':'red'}">
+            Fiducia: ${aiData.fiducia||'?'}
+          </div>
+        </div>
+        <div id="ai-gia"></div>`;
+      // La domanda che conta davvero davanti a una bottiglia:
+      // l'ho gia' bevuto? Ora la foto se la fa da sola.
+      controllaSeGiaBevuto(aiData.nome, aiData.produttore);
+    }
+  } catch (e) {
+    // Nessuna rete (o riconoscimento non riuscito): la foto NON si perde.
+    // Resta in coda e parte da sola quando la linea torna.
+    console.warn('foto offline', e);
+    document.getElementById('ai-loading').style.display = 'none';
+    document.getElementById('ristorante-field').style.display = 'block';
+    document.getElementById('foto-actions').style.display = 'flex';
+    aiData = { nome: '', fiducia: 'offline' };
+    const r = document.getElementById('ai-result');
+    r.style.display = 'block';
+    r.innerHTML = `
+      <div class="ai-result">
+        <div class="ai-result-nome">\u{1F4F4} Sei offline</div>
+        <div style="color:var(--fog-forte);font-size:15px;line-height:1.5;margin-top:4px">
+          La foto \u00e8 salvata e parte da sola quando torna la rete.
+          Se sai il nome scrivilo: lo cerco subito fra i tuoi vini.</div>
+        <input class="search-input" style="margin-top:10px" id="f-nome-offline"
+          placeholder="Nome del vino (facoltativo)"
+          oninput="controllaSeGiaBevuto(this.value, null)">
+      </div>
+      <div id="ai-gia"></div>`;
+  }
 }
 
-function deleteWine(id) {
-  wines = wines.filter(w => w.id !== id);
-  localStorage.setItem('digitalCellar', JSON.stringify(wines));
-  showToast('Vino rimosso'); navigate('collection');
+async function saveFromPhoto() {
+  if (!aiData) { showToast('Nessun dato disponibile'); return; }
+
+  const ristorante = document.getElementById('f-ristorante-foto').value;
+  const punteggio = document.getElementById('f-punteggio-foto').value;
+
+  const payload = {
+    nome: aiData.nome || 'Vino sconosciuto',
+    produttore: aiData.produttore || null,
+    annata: aiData.annata || null,
+    tipologia: aiData.tipologia || 'Rosso',
+    regione: aiData.regione || null,
+    paese: aiData.paese || 'Italia',
+    uvaggio: aiData.uvaggio || null,
+    gradi: aiData.gradi || null,
+    note: aiData.note || null,
+    punteggio: parseInt(punteggio) || 0,
+    foto_url: fotoUrl,
+    fonte: 'ristorante',
+    ristorante: ristorante || null,
+    data_degustazione: exifFoto.data || new Date().toISOString().slice(0, 10),
+    quantita: 0,
+    lat: gpsUltimo ? gpsUltimo.lat : null,
+    lon: gpsUltimo ? gpsUltimo.lon : null,
+  };
+
+  const campoOffline = document.getElementById('f-nome-offline');
+  if (campoOffline && campoOffline.value.trim()) payload.nome = campoOffline.value.trim();
+
+  // senza rete: foto e dati in coda, partono appena la linea torna
+  if (!navigator.onLine || aiData.fiducia === 'offline') {
+    delete payload.foto_url;
+    await Coda.aggiungi({ blob: fotoOffline, lat: gpsUltimo?.lat ?? null,
+                          lon: gpsUltimo?.lon ?? null, payload });
+    await aggiornaBadgeCoda();
+    showToast('\u{1F4F4} Salvato in coda: parte quando torna la rete');
+    closeModal('foto');
+    resetPhotoModal();
+    return;
+  }
+
+  const result = await apiFetch('/api/vini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  if (result?.id) {
+    showToast('\u2726 Vino aggiunto dalla foto!');
+    closeModal('foto');
+    await loadStats();
+    await loadWines();
+    resetPhotoModal();
+  }
 }
 
-function clearAll() {
-  if (!confirm('Svuotare tutta la cantina?')) return;
-  wines = []; localStorage.setItem('digitalCellar', JSON.stringify(wines));
-  showToast('Cantina svuotata'); renderCollection(); renderProfile();
+// ---- CRUD ----
+async function saveVino() {
+  const nome = document.getElementById('f-nome').value.trim();
+  if (!nome) { showToast('Il nome è obbligatorio'); return; }
+
+  const editId = document.getElementById('edit-id').value;
+  const payload = {
+    nome,
+    produttore: document.getElementById('f-produttore').value || null,
+    annata: document.getElementById('f-annata').value || null,
+    tipologia: document.getElementById('f-tipologia').value,
+    regione: document.getElementById('f-regione').value || null,
+    paese: document.getElementById('f-paese').value || 'Italia',
+    uvaggio: document.getElementById('f-uvaggio').value || null,
+    gradi: document.getElementById('f-gradi').value || null,
+    note: document.getElementById('f-note').value || null,
+    punteggio: parseInt(document.getElementById('f-punteggio').value) || 0,
+    prezzo: document.getElementById('f-prezzo').value || null,
+    quantita: parseInt(document.getElementById('f-quantita').value) || 1,
+    posizione: document.getElementById('f-posizione').value || null,
+    ristorante: document.getElementById('f-ristorante').value || null,
+    citta: document.getElementById('f-citta').value || null,
+    data_degustazione: document.getElementById('f-data').value || null,
+    foto_url: document.getElementById('f-foto-url').value || null,
+    fonte: document.getElementById('f-fonte').value || 'manuale',
+    lat: gpsUltimo ? gpsUltimo.lat : null,
+    lon: gpsUltimo ? gpsUltimo.lon : null,
+  };
+
+  if (!editId && !navigator.onLine) {
+    await Coda.aggiungi({ blob: null, payload });
+    await aggiornaBadgeCoda();
+    showToast('\u{1F4F4} Salvato in coda: parte quando torna la rete');
+    closeModal('nuovo');
+    return;
+  }
+
+  if (editId) {
+    await apiFetch('/api/vini/' + editId, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    showToast('✓ Vino aggiornato');
+  } else {
+    await apiFetch('/api/vini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    showToast('✦ Vino aggiunto!');
+  }
+
+  closeModal('nuovo');
+  await loadStats();
+  await loadWines();
 }
 
-function renderProfile() {
-  document.getElementById('stat-bottles').textContent = wines.length;
-  const types = [...new Set(wines.map(w => w.type).filter(Boolean))];
-  document.getElementById('stat-regions').textContent = types.length;
-  const rated = wines.filter(w => w.rating);
-  document.getElementById('stat-avg').textContent = rated.length ? (rated.reduce((a,b)=>a+Number(b.rating),0)/rated.length).toFixed(1) : '—';
-  const typeCounts = {};
-  wines.forEach(w => { if(w.type) typeCounts[w.type] = (typeCounts[w.type]||0)+1; });
-  const sorted = Object.entries(typeCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const typeLabels = {rosso:'Rosso',bianco:'Bianco',spumante:'Spumante',rosato:'Rosato'};
-  document.getElementById('variety-list').innerHTML = sorted.length
-    ? sorted.map(([type,count],i) => `<div class="variety-item"><div class="variety-left"><span class="variety-num">${String(i+1).padStart(2,'0')}</span><div><div class="variety-name serif">${typeLabels[type]||type}</div><div class="variety-region">${count} bottiglia${count>1?'e':''}</div></div></div></div>`).join('')
-    : '<p style="padding:16px 0;color:var(--secondary);font-size:13px;">Aggiungi vini per vedere le statistiche</p>';
+async function deleteVino(id) {
+  if (!confirm('Eliminare questo vino dalla cantina?')) return;
+  await apiFetch('/api/vini/' + id, { method: 'DELETE' });
+  showToast('🗑 Eliminato');
+  closeModal('dettaglio');
+  await loadStats();
+  await loadWines();
 }
 
-function simulateScan() {
-  const samples = [
-    {name:'Barolo Cannubi 2019',producer:'Bartolo Mascarello',region:'Langhe, Piemonte',vintage:'2019',type:'rosso',rating:'96',notes:'Ciliegia, rosa, spezie, tabacco, terroso'},
-    {name:'Brunello di Montalcino 2017',producer:'Biondi Santi',region:'Montalcino, Toscana',vintage:'2017',type:'rosso',rating:'95',notes:'Frutti rossi, cuoio, balsamico, elegante'},
-    {name:'Soave Classico 2022',producer:'Pieropan',region:'Soave, Veneto',vintage:'2022',type:'bianco',rating:'90',notes:'Mandorla, fiori bianchi, minerale, fresco'},
-    {name:'Franciacorta DOCG',producer:"Ca' del Bosco",region:'Franciacorta, Lombardia',vintage:'2020',type:'spumante',rating:'93',notes:'Agrumi, pane tostato, perlage fine, persistente'},
-  ];
-  const s = samples[Math.floor(Math.random()*samples.length)];
-  showToast('Etichetta riconosciuta!');
-  setTimeout(() => openAddModal(s), 800);
+async function toggleFav(e, id, current) {
+  e.stopPropagation();
+  await apiFetch('/api/vini/' + id, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ preferito: current ? 0 : 1 }),
+  });
+  await loadWines();
 }
 
-function shareWine() { showToast('Link copiato negli appunti'); }
-function closeModalOutside(e) { if(e.target === e.currentTarget) document.getElementById('add-modal').classList.remove('open'); }
+function openEditModal(id) {
+  const v = currentWines.find(w => w.id == id);
+  if (!v) return;
+  closeModal('dettaglio');
 
+  document.getElementById('modal-nuovo-title').textContent = 'Modifica Vino';
+  document.getElementById('edit-id').value = v.id;
+  document.getElementById('f-nome').value = v.nome || '';
+  document.getElementById('f-produttore').value = v.produttore || '';
+  document.getElementById('f-annata').value = v.annata || '';
+  document.getElementById('f-tipologia').value = v.tipologia || 'Rosso';
+  document.getElementById('f-regione').value = v.regione || '';
+  document.getElementById('f-paese').value = v.paese || 'Italia';
+  document.getElementById('f-uvaggio').value = v.uvaggio || '';
+  document.getElementById('f-gradi').value = v.gradi || '';
+  document.getElementById('f-note').value = v.note || '';
+  document.getElementById('f-punteggio').value = v.punteggio || 0;
+  document.getElementById('f-prezzo').value = v.prezzo || '';
+  document.getElementById('f-quantita').value = v.quantita || 1;
+  document.getElementById('f-posizione').value = v.posizione || '';
+  document.getElementById('f-ristorante').value = v.ristorante || '';
+  document.getElementById('f-citta').value = v.citta || v.comune || '';
+  document.getElementById('f-data').value = (v.data_degustazione || '').slice(0, 10);
+  gpsUltimo = (v.lat && v.lon) ? { lat: v.lat, lon: v.lon } : null;
+  document.getElementById('f-foto-url').value = v.foto_url || '';
+  document.getElementById('f-fonte').value = v.fonte || 'manuale';
+
+  setStars(v.punteggio || 0);
+  document.getElementById('modal-nuovo').style.display = 'flex';
+}
+
+// ---- MODAL ----
+// precompila citta' e paese con la posizione attuale — funziona anche all'estero
+let gpsUltimo = null;
+let fotoOffline = null;   // ultima foto scattata, per la coda offline
+let exifFoto = {};        // data e coordinate lette dalla foto
+
+function compilaDaGps() {
+  const b = document.getElementById('btn-gps');
+  if (!navigator.geolocation) { showToast('GPS non disponibile'); return; }
+  b.disabled = true; b.textContent = '…';
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const { latitude: lat, longitude: lon } = pos.coords;
+    gpsUltimo = { lat, lon };
+    const d = await apiFetch(`/api/dove?lat=${lat}&lon=${lon}`);
+    if (d && !d.error) {
+      if (d.citta) document.getElementById('f-citta').value = d.citta;
+      if (d.paese) document.getElementById('f-paese').value = d.paese;
+      if (d.regione && !document.getElementById('f-regione').value)
+        document.getElementById('f-regione').value = d.regione;
+      b.textContent = '✓ ' + (d.citta || 'posizione presa');
+      showToast(`📍 ${d.citta || ''}${d.paese ? ', ' + d.paese : ''}`);
+    } else {
+      b.disabled = false; b.textContent = '📍 riprova';
+      showToast('Posizione non identificata');
+    }
+  }, () => {
+    b.disabled = false; b.textContent = '📍 usa la posizione';
+    showToast('Posizione negata');
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+}
+
+function openModal(name) {
+  if (name === 'nuovo') {
+    document.getElementById('modal-nuovo-title').textContent = 'Nuovo Vino';
+    document.getElementById('edit-id').value = '';
+    document.querySelectorAll('#modal-nuovo input[type=text], #modal-nuovo input[type=number], #modal-nuovo textarea').forEach(el => { if (el.id !== 'f-paese') el.value = ''; });
+    document.getElementById('f-paese').value = 'Italia';
+    document.getElementById('f-tipologia').value = 'Rosso';
+    document.getElementById('f-quantita').value = 1;
+    document.getElementById('f-punteggio').value = 0;
+    document.getElementById('f-data').value = new Date().toISOString().slice(0, 10);
+    gpsUltimo = null;
+    const b = document.getElementById('btn-gps');
+    if (b) { b.disabled = false; b.textContent = '📍 usa la posizione'; }
+    setStars(0);
+  }
+  document.getElementById('modal-' + name).style.display = 'flex';
+}
+
+function fermaDettatura() { if (riconoscitore) { try { riconoscitore.stop(); } catch {} } }
+
+function closeModal(name) {
+  fermaDettatura();
+  document.getElementById('modal-' + name).style.display = 'none';
+  if (name === 'foto') resetPhotoModal();
+}
+
+function resetPhotoModal() {
+  document.getElementById('foto-input').value = '';
+  document.getElementById('foto-preview').style.display = 'none';
+  document.getElementById('photo-zone').style.display = 'block';
+  document.getElementById('ai-loading').style.display = 'none';
+  document.getElementById('ai-result').style.display = 'none';
+  document.getElementById('foto-actions').style.display = 'none';
+  document.getElementById('ristorante-field').style.display = 'none';
+  document.getElementById('f-ristorante-foto').value = '';
+  document.getElementById('f-punteggio-foto').value = 0;
+  setStarsFoto(0);
+  aiData = null; fotoUrl = null;
+}
+
+// ---- STARS ----
+function setStars(n) {
+  document.getElementById('f-punteggio').value = n;
+  document.querySelectorAll('#star-rating span').forEach((s,i) => s.classList.toggle('sel', i < n));
+}
+function setStarsFoto(n) {
+  document.getElementById('f-punteggio-foto').value = n;
+  document.querySelectorAll('#star-rating-foto span').forEach((s,i) => s.classList.toggle('sel', i < n));
+}
+
+// ---- SEARCH ----
+function debounceSearch() {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(loadWines, 300);
+}
+
+// ---- TOAST ----
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
+  t.textContent = msg;
+  t.style.display = 'flex';
+  setTimeout(() => t.style.display = 'none', 3000);
 }
 
-renderCollection();
+// ---- KEYBOARD ----
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') ['dettaglio','nuovo','foto'].forEach(closeModal);
+});
+
+
+let catSearchTimeout = null;
+function debounceSearchCat() {
+  clearTimeout(catSearchTimeout);
+  catSearchTimeout = setTimeout(loadCatalogo, 300);
+}
+
+async function loadCatalogo() {
+  const q = document.getElementById('cat-search')?.value || '';
+  const tipo = document.getElementById('cat-filter-tipo')?.value || '';
+  const regione = document.getElementById('cat-filter-regione')?.value || '';
+  const denom = document.getElementById('cat-filter-denom')?.value || '';
+
+  const params = new URLSearchParams({ limit: 60 });
+  if (q) params.set('q', q);
+  if (tipo) params.set('tipologia', tipo);
+  if (regione) params.set('regione', regione);
+  if (denom) params.set('denominazione', denom);
+
+  const data = await apiFetch('/api/catalogo?' + params);
+  if (!data) return;
+  currentCatalogWines = data.vini || [];
+
+  const grid = document.getElementById('cat-grid');
+  const total = document.getElementById('cat-total');
+  if (total) total.textContent = `${data.total} denominazioni`;
+
+  if (!data.vini.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">📚</div><h3>Nessun risultato</h3></div>`;
+    return;
+  }
+
+  grid.innerHTML = data.vini.map((v, i) => `
+    <div class="cat-card" style="animation-delay:${i*20}ms" onclick="openCatDetail(${v.id})">
+      <div class="cat-card-header">
+        <span class="card-tipo-badge tipo-${(v.tipologia||'altro').toLowerCase()}">${v.tipologia||'Vino'}</span>
+        <span class="denom-badge denom-${(v.denominazione||'').toLowerCase()}">${v.denominazione}</span>
+      </div>
+      <div class="cat-nome">${v.nome}</div>
+      <div class="cat-regione">📍 ${v.regione}</div>
+      ${v.uvaggio ? `<div class="cat-uvaggio">🍇 ${v.uvaggio.substring(0,50)}${v.uvaggio.length>50?'...':''}</div>` : ''}
+      <button class="btn-add-from-cat" onclick="event.stopPropagation();addFromCatalog(${v.id})" title="Aggiungi alla tua cantina">＋ Aggiungi</button>
+    </div>
+  `).join('');
+}
+
+async function openCatDetail(id) {
+  const wine = currentCatalogWines.find(function(w) { return w.id === id; });
+  if (!wine) return;
+  const el = document.getElementById('dettaglio-content');
+  const noteHtml = wine.note
+    ? '<div style="background:var(--cream);border-radius:10px;padding:14px;margin-bottom:16px;font-style:italic;color:var(--fog);font-size:15px;line-height:1.6">"' + wine.note + '"</div>'
+    : '';
+  const tipoClass = 'tipo-' + (wine.tipologia || 'altro').toLowerCase();
+  el.innerHTML =
+    '<div style="padding:28px 28px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+      '<span class="card-tipo-badge ' + tipoClass + '" style="position:static">' + (wine.tipologia || 'Vino') + '</span>' +
+      '<span style="font-size:11px;padding:4px 10px;border-radius:100px;background:var(--cream-dark);color:var(--fog);font-family:Inter,system-ui,sans-serif;letter-spacing:0.1em">' + wine.denominazione + '</span>' +
+    '</div>' +
+    '<div style="padding:0 28px 28px">' +
+      '<div style="font-size:28px;font-weight:600;color:var(--wine-dark);margin-bottom:4px;font-family:Inter,system-ui,sans-serif">' + wine.nome + '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0">' +
+        (wine.regione ? infoRow('📍 Regione', wine.regione) : '') +
+        (wine.uvaggio ? infoRow('🍇 Uvaggio', wine.uvaggio) : '') +
+        (wine.zona_produzione ? infoRow('🗺 Zona', wine.zona_produzione) : '') +
+        (wine.paese ? infoRow('🌍 Paese', wine.paese) : '') +
+      '</div>' +
+      noteHtml +
+      '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">' +
+        '<button class="btn btn-primary" onclick="addFromCatalogById(' + wine.id + ')">＋ Aggiungi alla cantina</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById('modal-dettaglio').style.display = 'flex';
+}
+
+function addFromCatalogById(id) {
+  const wine = currentCatalogWines.find(function(w) { return w.id === id; });
+  if (!wine) return;
+  closeModal('dettaglio');
+  document.getElementById('modal-nuovo-title').textContent = 'Aggiungi dalla Denominazione';
+  document.getElementById('edit-id').value = '';
+  document.getElementById('f-nome').value = wine.nome || '';
+  document.getElementById('f-produttore').value = '';
+  document.getElementById('f-tipologia').value = wine.tipologia || 'Rosso';
+  document.getElementById('f-regione').value = wine.regione || '';
+  document.getElementById('f-paese').value = wine.paese || 'Italia';
+  document.getElementById('f-uvaggio').value = wine.uvaggio || '';
+  document.getElementById('f-note').value = wine.note || '';
+  document.getElementById('f-fonte').value = 'manuale';
+  document.getElementById('f-annata').value = '';
+  document.getElementById('f-quantita').value = 1;
+  setStars(0);
+  openModal('nuovo');
+}
+
+// Autocomplete on nome field
+let acTimeout = null;
+async function setupAutocomplete() {
+  const input = document.getElementById('f-nome');
+  if (!input) return;
+  
+  // Create dropdown
+  const wrap = input.parentElement;
+  wrap.style.position = 'relative';
+  const dropdown = document.createElement('div');
+  dropdown.id = 'ac-dropdown';
+  dropdown.style.cssText = `position:absolute;top:100%;left:0;right:0;background:white;border:1.5px solid var(--wine-light);border-radius:10px;box-shadow:0 8px 24px rgba(61,13,13,0.15);z-index:1000;max-height:220px;overflow-y:auto;display:none`;
+  wrap.appendChild(dropdown);
+
+  input.addEventListener('input', () => {
+    clearTimeout(acTimeout);
+    const q = input.value.trim();
+    if (q.length < 2) { dropdown.style.display = 'none'; return; }
+    acTimeout = setTimeout(async () => {
+      const data = await apiFetch('/api/catalogo/search?q=' + encodeURIComponent(q));
+      if (!data?.suggestions?.length) { dropdown.style.display = 'none'; return; }
+      dropdown.innerHTML = data.suggestions.map(s => `
+        <div onclick="selectSuggestion(${JSON.stringify(s).replace(/"/g,'&quot;')})"
+          style="padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--cream-dark);font-family:'Inter',system-ui,sans-serif;font-size:15px"
+          onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='white'">
+          <div style="font-weight:600;color:var(--wine-dark)">${s.nome}</div>
+          <div style="font-size:12px;color:var(--fog);font-family:'Inter',system-ui,sans-serif">${s.denominazione} · ${s.regione}</div>
+        </div>
+      `).join('');
+      dropdown.style.display = 'block';
+    }, 250);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) dropdown.style.display = 'none';
+  });
+}
+
+function selectSuggestion(s) {
+  document.getElementById('f-nome').value = s.nome;
+  document.getElementById('f-tipologia').value = s.tipologia || 'Rosso';
+  document.getElementById('f-regione').value = s.regione || '';
+  if (s.uvaggio) document.getElementById('f-uvaggio').value = s.uvaggio;
+  document.getElementById('ac-dropdown').style.display = 'none';
+}
+
+
+// Patch init to setup autocomplete
+// setup and start
+async function startApp() {
+  if (!CHIAVE) { chiediChiave(); return; }
+  await caricaCopiaLocale();          // pronta anche senza rete
+  await init();
+  setupAutocomplete();
+  await aggiornaBadgeCoda();
+  sincronizzaCoda(true);
+}
+startApp();
 </script>
 </body>
 </html>
