@@ -1591,9 +1591,19 @@ function bevutiViciniLocale(lat, lon, raggioKm = 40) {
 
 let SW_PRONTO = false;
 if ('serviceWorker' in navigator) {
+  // quando arriva una versione nuova la app si ricarica da sola, una volta:
+  // senza questo restava la grafica vecchia finche' non la si chiudeva e riapriva
+  const avevaGuscio = !!navigator.serviceWorker.controller;
+  let ricaricata = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!avevaGuscio || ricaricata) return;
+    if (document.querySelector('.modal-overlay[style*="flex"]')) return;   // non mentre si compila qualcosa
+    ricaricata = true;
+    location.reload();
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
-      .then(() => { SW_PRONTO = true; })
+      .then(reg => { SW_PRONTO = true; reg.update().catch(() => {}); })
       .catch(e => console.warn('service worker non registrato', e));
   });
 }
